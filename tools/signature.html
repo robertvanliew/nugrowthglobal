@@ -1,0 +1,125 @@
+<!doctype html>
+<!--
+  Gmail signature generator for Nugrowth Global.
+  Open this file in Chrome, fill in the fields, click "Copy signature",
+  then paste into Gmail: Settings > General > Signature.
+  The logo loads from https://nugrowthglobal.com/email/mark.png, so the site must be live.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nugrowth Global email signature</title>
+<style>
+  :root { --navy:#1A2D4D; --gold:#C6A24E; --ink:#1A1F29; --muted:#5A6270; --line:#DCD9D0; --paper:#F7F6F2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--paper); }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font: 400 30px/1.15 Georgia, serif; color: var(--navy); margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 28px; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+  label span { font-weight: 400; color: var(--muted); }
+  input { font: inherit; padding: 9px 11px; border: 1px solid #c6c2b6; border-radius: 6px; background: #fff; }
+  input:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+  .full { grid-column: 1 / -1; }
+  h2 { font: 400 20px/1.3 Georgia, serif; color: var(--navy); margin: 32px 0 12px; }
+  .preview { padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  .actions { display: flex; align-items: center; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
+  button { font: 600 15px/1 inherit; padding: 13px 22px; border: 0; border-radius: 6px; background: var(--navy); color: #fff; cursor: pointer; }
+  button:active { transform: scale(0.98); }
+  .status { color: #1f6b3a; font-weight: 600; }
+  ol { padding-left: 20px; color: var(--ink); }
+  ol li + li { margin-top: 6px; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; background: #fff; border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; }
+  @media (max-width: 560px) { form { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Email signature</h1>
+  <p class="lede">Fill in the details, check the preview, then copy it into Gmail. Empty fields are left out of the signature.</p>
+
+  <form id="f" autocomplete="off">
+    <label>Full name <input name="name" placeholder="First and last name"></label>
+    <label>Title <span>optional</span><input name="title" placeholder="e.g. Owner, Procurement Manager"></label>
+    <label>Email <input name="email" value="quotes@nugrowthglobal.com"></label>
+    <label>Phone <span>optional</span><input name="phone" placeholder="(804) 000-0000"></label>
+    <label>UEI <span>optional, once issued</span><input name="uei"></label>
+    <label>CAGE <span>optional, once issued</span><input name="cage"></label>
+    <label class="full">Status line <span>optional, only if certified, e.g. "Virginia SWaM-certified small business"</span><input name="status" value="Virginia small business"></label>
+  </form>
+
+  <h2>Preview</h2>
+  <div class="preview"><div id="sig"></div></div>
+  <div class="actions">
+    <button type="button" id="copy">Copy signature</button>
+    <span class="status" id="msg" role="status" aria-live="polite"></span>
+  </div>
+
+  <h2>Add it to Gmail</h2>
+  <ol>
+    <li>Click <strong>Copy signature</strong> above.</li>
+    <li>In Gmail: <strong>⚙ → See all settings → General → Signature → Create new</strong>, name it <code>Nugrowth Global</code>.</li>
+    <li>Click in the signature box and paste (<code>Ctrl+V</code>).</li>
+    <li>Under <strong>Signature defaults</strong>, choose it for <strong>quotes@nugrowthglobal.com</strong> for both <em>new emails</em> and <em>on reply/forward</em>.</li>
+    <li>Tick <strong>"Insert signature before quoted text in replies"</strong>, then <strong>Save Changes</strong> at the bottom of the page.</li>
+  </ol>
+</main>
+
+<script>
+  const SITE = "https://nugrowthglobal.com";
+  const NAVY = "#1A2D4D", GOLD = "#C6A24E", INK = "#1A1F29", MUTED = "#5A6270";
+  const SANS = "Arial, Helvetica, sans-serif";
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const f = document.getElementById("f");
+  const sig = document.getElementById("sig");
+
+  function render() {
+    const v = Object.fromEntries(new FormData(f).entries());
+    for (const k in v) v[k] = v[k].trim();
+    const line = (html, size = 13, color = INK, extra = "") =>
+      `<div style="font-family:${SANS};font-size:${size}px;line-height:1.5;color:${color};${extra}">${html}</div>`;
+    const link = (href, text) => `<a href="${href}" style="color:${NAVY};text-decoration:none;">${esc(text)}</a>`;
+    const tel = v.phone ? `tel:${v.phone.replace(/[^\d+]/g, "")}` : "";
+    const contact = [v.email && link(`mailto:${v.email}`, v.email), v.phone && link(tel, v.phone)].filter(Boolean).join(`<span style="color:${GOLD};">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`);
+    const ids = [v.uei && `UEI ${esc(v.uei)}`, v.cage && `CAGE ${esc(v.cage)}`].filter(Boolean).join("&nbsp;&nbsp;·&nbsp;&nbsp;");
+    const siteLine = [link(SITE + "/", "nugrowthglobal.com"), v.status && esc(v.status)].filter(Boolean).join(`<span style="color:${GOLD};">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`);
+
+    sig.innerHTML = `
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+  <tr>
+    <td valign="top" style="padding:2px 16px 0 0;border-right:2px solid ${GOLD};">
+      <a href="${SITE}/" style="text-decoration:none;"><img src="${SITE}/email/mark.png" width="52" height="54" alt="Nugrowth Global" style="display:block;border:0;width:52px;height:54px;"></a>
+    </td>
+    <td valign="top" style="padding:0 0 0 16px;">
+      ${line(esc(v.name || "Your name"), 17, NAVY, "font-family:Georgia,'Times New Roman',serif;font-weight:bold;line-height:1.25;")}
+      ${line([v.title && esc(v.title), "Nugrowth Global LLC"].filter(Boolean).join(", "), 13, MUTED, "padding-bottom:8px;")}
+      ${line("Maintenance and facility supplies for government buyers", 13, INK)}
+      ${contact ? line(contact, 13, INK) : ""}
+      ${line(siteLine, 13, INK)}
+      ${ids ? line(ids, 12, MUTED, "font-family:Consolas,'Courier New',monospace;padding-top:4px;") : ""}
+    </td>
+  </tr>
+</table>`;
+  }
+
+  f.addEventListener("input", render);
+  render();
+
+  document.getElementById("copy").addEventListener("click", () => {
+    const msg = document.getElementById("msg");
+    if (!f.name.value.trim()) { msg.style.color = "#a3271c"; msg.textContent = "Enter a name first."; f.name.focus(); return; }
+    const range = document.createRange();
+    range.selectNodeContents(sig);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    const ok = document.execCommand("copy");
+    sel.removeAllRanges();
+    msg.style.color = ok ? "#1f6b3a" : "#a3271c";
+    msg.textContent = ok ? "Copied. Paste it into Gmail's signature box." : "Copy failed. Select the preview and press Ctrl+C.";
+  });
+</script>
+</body>
+</html>
