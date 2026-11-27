@@ -1,4 +1,4 @@
-import { company } from "../config/company";
+import { company } from "../config/company.js";
 
 /** True only for a real value: not empty, not a {{PLACEHOLDER}}, not "pending". */
 export function has(value: string | undefined | null): value is string {

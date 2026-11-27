@@ -11,9 +11,9 @@
  * Env: RESEND_API_KEY, QUOTE_FROM_EMAIL, QUOTE_TO_EMAIL (optional, defaults to the company email on its domain),
  *      UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN (optional).
  */
-import { company } from "../src/config/company";
-import { validateFields, validateFile, FIELD_LABELS, categoryLabel, type QuoteFields, type Errors } from "../src/lib/quote-rules";
-import { email as companyEmail } from "../src/lib/facts";
+import { company } from "../src/config/company.js";
+import { validateFields, validateFile, FIELD_LABELS, categoryLabel, type QuoteFields, type Errors } from "../src/lib/quote-rules.js";
+import { email as companyEmail } from "../src/lib/facts.js";
 
 export const config = { maxDuration: 15 };
 
