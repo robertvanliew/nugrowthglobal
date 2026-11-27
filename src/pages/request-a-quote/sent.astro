@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import { company } from "../../config/company";
+import { has, email } from "../../lib/facts";
+---
+<Base
+  title="Quote Request Received | Nugrowth Global LLC"
+  description="Your quote request reached Nugrowth Global LLC. A written quote follows within one business day."
+  noindex
+>
+  <section class="sent">
+    <div class="wrap grid-12">
+      <div class="sent-main" data-enter>
+        <h1 class="display sent-title">Request received</h1>
+        <p class="lede">A written quote follows within one business day. A confirmation is on its way to the email address you gave us.</p>
+        <p class="muted sent-alt">
+          {email
+            ? <>Need to add something? Reply to the confirmation email or write to <a class="text-link" href={`mailto:${email}`}>{email}</a>.</>
+            : <>Need to add something? Reply to the confirmation email.</>}
+        </p>
+        <p class="sent-links"><a class="text-link" href="/">Back to the home page</a> <span aria-hidden="true">·</span> <a class="text-link" href="/government-buyers">Vendor data</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sent { padding-block: clamp(4rem, 10vw, 9rem); }
+  .sent-main { grid-column: 1 / span 8; display: grid; gap: 1.5rem; }
+  .sent-title { max-width: 14ch; }
+  .sent-alt { max-width: 56ch; }
+  .sent-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .sent-links a { display: inline-flex; min-height: 44px; align-items: center; }
+  @media (max-width: 63.99rem) { .sent-main { grid-column: 1 / -1; } }
+</style>

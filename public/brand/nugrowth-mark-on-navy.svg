@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 6.6 50.4 52.4" role="img" aria-label="Nugrowth Global">
+  <title>Nugrowth Global</title>
+  <defs>
+    <linearGradient id="ng" gradientUnits="userSpaceOnUse" x1="29" y1="48" x2="39" y2="35">
+      <stop offset="0" stop-color="#C6A24E"/><stop offset="1" stop-color="#F7F6F2"/>
+    </linearGradient>
+    <clipPath id="nc"><rect x="0" y="0" width="64" height="58"/></clipPath>
+  </defs>
+  
+  <g clip-path="url(#nc)">
+    <path d="M10 13H18.8L34 32.5L30 37L23.5 30L20.5 33V58H10Z" fill="#F7F6F2"/>
+    <path d="M40.6 13.8H44.6L40.6 21.6Z" fill="#C6A24E"/>
+    <path d="M10 62L25.5 40L31.5 47" fill="none" stroke="#1A2D4D" stroke-width="11.5"/>
+    <path d="M37.5 39.5L50 20.6" fill="none" stroke="#1A2D4D" stroke-width="11.5"/>
+    <path d="M32.8 47.5L50.2 28.8V58H37L31.2 49.5Z" fill="#C6A24E"/>
+    <path d="M10 62L25.5 40L31.5 47L34 44.3" fill="none" stroke="#C6A24E" stroke-width="8.5"/>
+    <path d="M28.6 43.6L50 20.6" fill="none" stroke="url(#ng)" stroke-width="8.5"/>
+    <path d="M58.2 7.6L56.2 25.4L43.8 15.6Z" fill="#F7F6F2" stroke="#1A2D4D" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+</svg>

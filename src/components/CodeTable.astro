@@ -1,0 +1,91 @@
+---
+import Icon from "./Icon.astro";
+import type { Code } from "../config/company";
+
+interface Props {
+  /** "NAICS", "PSC" or "NIGP" */
+  kind: string;
+  codes: Code[];
+  /** What is sold under each code, keyed by code */
+  uses?: Record<string, string>;
+}
+const { kind, codes, uses = {} } = Astro.props;
+const hasUses = codes.some((c) => uses[c.code]);
+---
+<div data-copy-scope>
+  <div class="table-scroll" role="region" aria-label={`${kind} codes`} tabindex="0">
+    <table class="data-table code-table">
+      <caption class="sr-only">{kind} codes</caption>
+      <thead>
+        <tr>
+          <th scope="col">Code</th>
+          <th scope="col">Title</th>
+          {hasUses && <th scope="col">What we sell under it</th>}
+          <th scope="col"><span class="sr-only">Copy</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {codes.map((c) => (
+          <tr>
+            <td class="mono code-cell">{c.code}{c.primary && <span class="primary-tag">Primary</span>}</td>
+            <td>{c.label}</td>
+            {hasUses && <td class="muted">{uses[c.code] ?? ""}</td>}
+            <td class="copy-cell">
+              <button type="button" class="vdb-copy" data-copy={c.code} data-copy-label={kind} aria-label={`Copy ${kind} ${c.code}`}>
+                <span class="vdb-copy-icons" aria-hidden="true">
+                  <Icon name="copy" size={16} class="i-copy" />
+                  <Icon name="check" size={16} class="i-check" />
+                </span>
+                <span class="vdb-copy-text">Copy</span>
+              </button>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+</div>
+
+<style>
+  .code-cell { white-space: nowrap; font-size: 1.0625rem; font-weight: 400 !important; }
+  .primary-tag {
+    display: inline-block;
+    margin-left: 0.625rem;
+    padding: 0.125rem 0.4375rem;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    color: var(--gold-ink);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 560;
+    vertical-align: 0.15em;
+  }
+  .copy-cell { text-align: right; width: 1%; }
+  .code-table td { vertical-align: middle; }
+
+  .vdb-copy {
+    display: inline-flex; align-items: center; gap: 0.375rem;
+    min-height: 36px; padding: 0 0.625rem;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: transparent; color: var(--muted);
+    font-size: 0.8125rem; font-weight: 520; cursor: pointer; position: relative;
+    transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 120ms var(--ease-out);
+  }
+  .vdb-copy::after { content: ""; position: absolute; inset: -4px; }
+  .vdb-copy:hover, .vdb-copy[data-copied] { color: var(--navy); border-color: currentColor; }
+  .vdb-copy:active { transform: scale(0.96); }
+  .vdb-copy-icons { position: relative; width: 16px; height: 16px; }
+  .vdb-copy-icons :global(svg) { position: absolute; inset: 0; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), filter 200ms var(--ease-out); }
+  .vdb-copy-icons :global(.i-check) { opacity: 0; transform: scale(0.6); filter: blur(2px); }
+  .vdb-copy[data-copied] .vdb-copy-icons :global(.i-copy) { opacity: 0; transform: scale(0.6); filter: blur(2px); }
+  .vdb-copy[data-copied] .vdb-copy-icons :global(.i-check) { opacity: 1; transform: none; filter: none; }
+
+  @media (max-width: 47.99rem) {
+    .code-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .code-table tr { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+    .code-table td { display: block; border: 0; padding: 0; }
+    .code-table td:not(.code-cell):not(.copy-cell) { grid-column: 1; }
+    .code-table .copy-cell { grid-column: 2; grid-row: 1; width: auto; }
+  }
+</style>

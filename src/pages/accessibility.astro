@@ -1,0 +1,29 @@
+---
+import ProsePage from "../components/ProsePage.astro";
+import { company } from "../config/company";
+import { has, email } from "../lib/facts";
+---
+<ProsePage
+  title="Accessibility"
+  metaTitle="Accessibility Statement | Nugrowth Global LLC"
+  description="Nugrowth Global LLC builds this website to meet WCAG 2.2 Level AA and Section 508. How to report a problem."
+  lede="This website is built to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA, the standard referenced by Section 508."
+  slug="accessibility"
+  updated="2026-11-26"
+>
+  <h2>What that means here</h2>
+  <ul>
+    <li>Every page works with a keyboard alone, with a visible focus outline and a skip link to the main content.</li>
+    <li>Text meets a contrast ratio of at least 4.5:1.</li>
+    <li>Identifiers and codes are real text, not images, so screen readers and copy and paste both work.</li>
+    <li>Copy buttons announce “Copied” to screen readers.</li>
+    <li>Form fields have visible labels, and each error message is tied to its field.</li>
+    <li>Motion is minimal and turns off when your system asks for reduced motion.</li>
+    <li>Pages reflow to a single column on small screens and at 400% zoom.</li>
+  </ul>
+
+  <h2>Report a problem</h2>
+  {email
+    ? <p>If anything on this site is hard to use, email <a href={`mailto:${email}`}>{email}</a> with the page address and what happened. We reply within one business day and can send any information on this site in another format.</p>
+    : <p>If anything on this site is hard to use, tell us through the <a href="/request-a-quote">quote form</a> with the page address and what happened. We reply within one business day and can send any information on this site in another format.</p>}
+</ProsePage>

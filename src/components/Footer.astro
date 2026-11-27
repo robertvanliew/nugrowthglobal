@@ -1,0 +1,143 @@
+---
+import VendorDataBlock from "./VendorDataBlock.astro";
+import { company } from "../config/company";
+import { capabilityHref, email, phone, telHref } from "../lib/facts";
+import { categories } from "../data/supplies";
+
+const year = new Date().getFullYear();
+const cols = [
+  {
+    title: "Supplies",
+    links: [
+      ...categories.map((c) => ({ href: `/supplies/${c.slug}`, label: c.name })),
+      { href: "/supplies", label: "All supplies" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/government-buyers", label: "Government buyers" },
+      { href: "/about", label: "About" },
+      { href: "/request-a-quote", label: "Request a quote" },
+    ],
+  },
+];
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid-12 footer-grid">
+      <div class="footer-id">
+        <p class="footer-name">{company.legalName}</p>
+        <p class="footer-pos">Maintenance and facility supplies for government buyers. Virginia small business.</p>
+        {(email || phone) && (
+          <ul class="footer-contact">
+            {email && <li><a class="text-link" href={`mailto:${email}`}>{email}</a></li>}
+            {phone && <li><a class="text-link mono" href={telHref}>{phone}</a></li>}
+          </ul>
+        )}
+      </div>
+      <div class="footer-vdb">
+        <p class="label footer-h">Vendor data</p>
+        <VendorDataBlock tone="compact" id="footer-vendor" />
+        {capabilityHref && (
+          <a class="text-link footer-cap" href={capabilityHref} download>Capability statement (PDF)</a>
+        )}
+      </div>
+      {cols.map((col) => (
+        <nav class="footer-col" aria-label={col.title}>
+          <p class="label footer-h">{col.title}</p>
+          <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="footer-base">
+      <ul class="footer-legal">
+        <li>© {year} {company.legalName}</li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/accessibility">Accessibility</a></li>
+      </ul>
+      <p class="footer-credit">Website by <a href="https://robertvanliew.com" rel="noopener">Robert Van Liew</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--ink);
+    padding-top: clamp(3rem, 6vw, 5rem);
+    font-size: 0.9375rem;
+    background: var(--paper);
+  }
+  .footer-grid { row-gap: 2.5rem; }
+  .footer-id { grid-column: 1 / span 4; }
+  .footer-vdb { grid-column: 5 / span 4; }
+  .footer-col { grid-column: span 2; }
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    font-variation-settings: "opsz" 28;
+  }
+  .footer-pos { margin-top: 0.75rem; color: var(--muted); max-width: 34ch; }
+  .footer-contact { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.25rem; }
+  .footer-contact a { display: inline-flex; min-height: 32px; align-items: center; }
+  .footer-h { margin-bottom: 0.875rem; }
+  .footer-cap { display: inline-flex; margin-top: 1rem; min-height: 44px; align-items: center; }
+  .footer-col ul { list-style: none; margin: 0; padding: 0; }
+  .footer-group + .footer-group { margin-top: 1.75rem; }
+  .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--ink);
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat;
+    transition: background-size 220ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .footer-col a:hover { background-size: 100% 1px; color: var(--navy); }
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-block: 1.25rem 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .footer-base { align-items: center; }
+  .footer-legal { display: flex; flex-wrap: wrap; align-items: center; list-style: none; margin: 0; padding: 0; }
+  .footer-legal li { display: flex; align-items: center; min-height: 44px; }
+  /* A middle dot between items, drawn in the line colour so it stays quiet */
+  .footer-legal li + li::before { content: "·"; margin-inline: 0.75rem; color: var(--line-strong); }
+  .footer-base a { color: var(--muted); display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; transition: color 160ms var(--ease-out); }
+  .footer-base a:hover { color: var(--navy); }
+  .footer-credit { display: flex; align-items: center; gap: 0.3em; min-height: 44px; }
+  .footer-credit a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  .footer-credit a:hover { color: var(--navy); text-decoration-color: var(--navy); }
+  @media (max-width: 40rem) {
+    .footer-base { flex-direction: column; align-items: flex-start; gap: 0; }
+  }
+
+  @media (max-width: 63.99rem) {
+    .footer-id { grid-column: 1 / -1; }
+    .footer-vdb { grid-column: 1 / -1; }
+    .footer-col { grid-column: span 6; }
+  }
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .footer-id { grid-column: 1 / span 6; }
+    .footer-vdb { grid-column: 7 / span 6; }
+    .footer-col { grid-column: span 6; }
+  }
+  @media (max-width: 24rem) {
+    .footer-col { grid-column: 1 / -1; }
+  }
+</style>

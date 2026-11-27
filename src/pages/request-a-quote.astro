@@ -1,0 +1,401 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Icon from "../components/Icon.astro";
+import { company } from "../config/company";
+import { has, email } from "../lib/facts";
+import { MAX_FILE_LABEL, QUOTE_CATEGORIES } from "../lib/quote-rules";
+
+const breadcrumbs = [{ name: "Request a quote", href: "/request-a-quote" }];
+---
+<Base
+  title="Request a Quote | Nugrowth Global LLC"
+  description="Send a supplies or janitorial requirement to Nugrowth Global LLC. Written quote within one business day. Attach your RFQ as a PDF."
+  breadcrumbs={breadcrumbs}
+>
+  <PageHeader
+    title="Request a quote"
+    lede="Tell us what you need and where. You get a written, itemized quote within one business day."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section form-section">
+    <div class="wrap grid-12 form-grid">
+      <form
+        class="rfq"
+        action="/api/quote"
+        method="post"
+        enctype="multipart/form-data"
+        novalidate
+        data-rfq
+        aria-describedby="required-note"
+      >
+        <div class="error-summary" role="alert" tabindex="-1" hidden data-summary>
+          <h2 class="summary-title">Check the highlighted fields</h2>
+          <ul data-summary-list></ul>
+        </div>
+        <div class="error-summary" role="alert" tabindex="-1" hidden data-server-error>
+          <h2 class="summary-title">Your request was not sent</h2>
+          <p data-server-error-text></p>
+        </div>
+
+        <p id="required-note" class="muted required-note">All fields are required unless marked optional.</p>
+
+        <fieldset>
+          <legend class="h3">About you</legend>
+          <div class="fields two">
+            <div class="field" data-field="name">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name" />
+              <p class="field-error" id="e-name" data-error></p>
+            </div>
+            <div class="field" data-field="organization">
+              <label for="f-org">Agency or organization</label>
+              <input id="f-org" name="organization" type="text" autocomplete="organization" required maxlength="160" aria-describedby="e-organization" />
+              <p class="field-error" id="e-organization" data-error></p>
+            </div>
+            <div class="field" data-field="email">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="e-email" />
+              <p class="field-error" id="e-email" data-error></p>
+            </div>
+            <div class="field" data-field="phone">
+              <label for="f-phone">Phone <span class="opt">optional</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="e-phone" />
+              <p class="field-error" id="e-phone" data-error></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="h3">The requirement</legend>
+          <div class="fields">
+            <div class="field" data-field="category">
+              <label for="f-category">Category</label>
+              <select id="f-category" name="category" required aria-describedby="e-category">
+                <option value="">Choose a category</option>
+                {QUOTE_CATEGORIES.map((c) => <option value={c.value}>{c.label}</option>)}
+              </select>
+              <p class="field-error" id="e-category" data-error></p>
+            </div>
+
+            <div class="field" data-field="needs">
+              <label for="f-needs">What is needed</label>
+              <p class="hint" id="h-needs">Items with sizes, specs or part numbers, and quantities if you have them.</p>
+              <textarea id="f-needs" name="needs" rows="6" required maxlength="5000" aria-describedby="h-needs e-needs"></textarea>
+              <p class="field-error" id="e-needs" data-error></p>
+            </div>
+
+            <div class="fields two">
+              <div class="field" data-field="quantity">
+                <label for="f-qty">Quantity <span class="opt">optional</span></label>
+                <input id="f-qty" name="quantity" type="text" maxlength="200" aria-describedby="e-quantity" />
+                <p class="field-error" id="e-quantity" data-error></p>
+              </div>
+              <div class="field" data-field="location">
+                <label for="f-loc">Delivery location</label>
+                <input id="f-loc" name="location" type="text" autocomplete="address-level2" required maxlength="200" aria-describedby="h-loc e-location" />
+                <p class="hint hint-after" id="h-loc">City and state is enough to quote.</p>
+                <p class="field-error" id="e-location" data-error></p>
+              </div>
+              <div class="field" data-field="neededBy">
+                <label for="f-date">Needed by <span class="opt">optional</span></label>
+                <input id="f-date" name="neededBy" type="date" aria-describedby="e-neededBy" />
+                <p class="field-error" id="e-neededBy" data-error></p>
+              </div>
+              <div class="field" data-field="reference">
+                <label for="f-ref">Solicitation or reference number <span class="opt">optional</span></label>
+                <input id="f-ref" name="reference" type="text" maxlength="120" class="mono-input" aria-describedby="e-reference" />
+                <p class="field-error" id="e-reference" data-error></p>
+              </div>
+            </div>
+
+            <div class="field" data-field="file">
+              <label for="f-file">RFQ document <span class="opt">optional</span></label>
+              <p class="hint" id="h-file">PDF, up to {MAX_FILE_LABEL}.</p>
+              <input id="f-file" name="file" type="file" accept="application/pdf,.pdf" class="file-input" aria-describedby="h-file e-file" />
+              <p class="field-error" id="e-file" data-error></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Honeypot: hidden from people and assistive tech -->
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Website</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="startedAt" value="" data-started />
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary btn-submit" data-submit>
+            <span data-submit-label>Send quote request</span>
+            <Icon name="arrow-right" />
+          </button>
+          <p class="muted submit-note">We use these details only to answer this request.</p>
+        </div>
+      </form>
+
+      <aside class="form-aside" aria-labelledby="next-title">
+        <h2 id="next-title" class="label">What happens next</h2>
+        <ol class="next-list">
+          <li><span class="mono">1</span> We confirm receipt by email right away.</li>
+          <li><span class="mono">2</span> A written quote follows within one business day.</li>
+          <li><span class="mono">3</span> If something is unclear, we ask before we price it.</li>
+        </ol>
+        {email && (
+          <p class="aside-alt muted">Prefer email? Send the RFQ to <a class="text-link" href={`mailto:${email}`}>{email}</a>.</p>
+        )}
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { validateFields, validateFile, QUOTE_CATEGORIES, type QuoteFields, type Errors } from "../lib/quote-rules";
+
+  const form = document.querySelector<HTMLFormElement>("[data-rfq]");
+  if (form) {
+    const started = form.querySelector<HTMLInputElement>("[data-started]");
+    if (started) started.value = String(Date.now());
+
+    // Preselect category from ?category=
+    const preset = new URLSearchParams(location.search).get("category");
+    if (preset && QUOTE_CATEGORIES.some((c) => c.value === preset)) {
+      const sel = form.querySelector<HTMLSelectElement>("#f-category");
+      if (sel) sel.value = preset;
+    }
+    if (new URLSearchParams(location.search).get("error") === "1") {
+      showServerError("Something went wrong on our side. Please try again in a minute.");
+    }
+
+    const summary = form.querySelector<HTMLElement>("[data-summary]")!;
+    const summaryList = form.querySelector<HTMLElement>("[data-summary-list]")!;
+    const serverBox = form.querySelector<HTMLElement>("[data-server-error]")!;
+    const submitBtn = form.querySelector<HTMLButtonElement>("[data-submit]")!;
+    const submitLabel = form.querySelector<HTMLElement>("[data-submit-label]")!;
+    const touched = new Set<string>();
+
+    function read(): QuoteFields {
+      const fd = new FormData(form!);
+      const s = (k: string) => String(fd.get(k) ?? "");
+      return {
+        name: s("name"), organization: s("organization"), email: s("email"), phone: s("phone"),
+        category: s("category"), needs: s("needs"), quantity: s("quantity"), location: s("location"),
+        neededBy: s("neededBy"), reference: s("reference"),
+      };
+    }
+    function allErrors(): Errors {
+      const e = validateFields(read());
+      const fileInput = form!.querySelector<HTMLInputElement>('input[name="file"]');
+      const fe = validateFile(fileInput?.files?.[0] ?? null);
+      if (fe) e.file = fe;
+      return e;
+    }
+    function paint(errors: Errors, only?: Set<string>) {
+      form!.querySelectorAll<HTMLElement>("[data-field]").forEach((wrap) => {
+        const key = wrap.dataset.field as keyof Errors;
+        if (only && !only.has(key)) return;
+        const msg = errors[key];
+        const out = wrap.querySelector<HTMLElement>("[data-error]");
+        wrap.toggleAttribute("data-invalid", Boolean(msg));
+        wrap.querySelectorAll<HTMLInputElement>("input, textarea, select").forEach((el) => {
+          if (el.name === "website") return;
+          el.setAttribute("aria-invalid", msg ? "true" : "false");
+        });
+        if (out) out.textContent = msg ?? "";
+      });
+    }
+
+    // Inline validation on blur, re-check on input once a field has been touched
+    form.addEventListener("focusout", (ev) => {
+      const el = ev.target as HTMLElement;
+      const wrap = el.closest<HTMLElement>("[data-field]");
+      if (!wrap) return;
+      touched.add(wrap.dataset.field!);
+      paint(allErrors(), touched);
+    });
+    form.addEventListener("input", (ev) => {
+      const wrap = (ev.target as HTMLElement).closest<HTMLElement>("[data-field]");
+      if (wrap && touched.has(wrap.dataset.field!)) paint(allErrors(), touched);
+    });
+    form.addEventListener("change", (ev) => {
+      const wrap = (ev.target as HTMLElement).closest<HTMLElement>("[data-field]");
+      if (wrap) { touched.add(wrap.dataset.field!); paint(allErrors(), touched); }
+    });
+
+    function showSummary(errors: Errors) {
+      const keys = Object.keys(errors) as (keyof Errors)[];
+      summaryList.innerHTML = "";
+      for (const k of keys) {
+        const wrap = form!.querySelector<HTMLElement>(`[data-field="${k}"]`);
+        const target = wrap?.querySelector<HTMLElement>("input:not([type=hidden]), textarea, select");
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = target?.id ? `#${target.id}` : "#";
+        a.textContent = errors[k]!;
+        a.addEventListener("click", (e) => { e.preventDefault(); target?.focus(); });
+        li.appendChild(a);
+        summaryList.appendChild(li);
+      }
+      summary.hidden = false;
+      summary.focus();
+    }
+    function showServerError(text: string) {
+      const box = form!.querySelector<HTMLElement>("[data-server-error]")!;
+      box.querySelector<HTMLElement>("[data-server-error-text]")!.textContent = text;
+      box.hidden = false;
+      box.focus();
+    }
+    function setBusy(busy: boolean) {
+      submitBtn.disabled = busy;
+      submitBtn.setAttribute("aria-busy", String(busy));
+      submitLabel.textContent = busy ? "Sending…" : "Send quote request";
+    }
+
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      serverBox.hidden = true;
+      const errors = allErrors();
+      form!.querySelectorAll<HTMLElement>("[data-field]").forEach((w) => touched.add(w.dataset.field!));
+      paint(errors);
+      if (Object.keys(errors).length) {
+        showSummary(errors);
+        return;
+      }
+      summary.hidden = true;
+      setBusy(true);
+      try {
+        const res = await fetch(form!.action, {
+          method: "POST",
+          body: new FormData(form!),
+          headers: { Accept: "application/json" },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          location.assign("/request-a-quote/sent");
+          return;
+        }
+        if (data.errors && Object.keys(data.errors).length) {
+          paint(data.errors);
+          showSummary(data.errors);
+        } else {
+          showServerError(data.message || "Something went wrong on our side. Please try again in a minute.");
+        }
+      } catch {
+        showServerError("We could not reach the server. Check your connection and try again.");
+      } finally {
+        setBusy(false);
+      }
+    });
+  }
+</script>
+
+<style>
+  .form-grid { row-gap: 3rem; align-items: start; }
+  .rfq { grid-column: 1 / span 8; display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); }
+  .form-aside { grid-column: 10 / span 3; position: sticky; top: calc(var(--header-h) + 1.5rem); }
+
+  .required-note { font-size: 0.9375rem; margin-bottom: -1.5rem; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  fieldset > legend.h3 { padding: 0 0 1rem; width: 100%; border-bottom: 1px solid var(--ink); margin-bottom: 1.75rem; }
+  .fields { display: grid; gap: 1.75rem; }
+  .fields.two { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+
+  .field { display: grid; gap: 0.5rem; align-content: start; }
+  .field label, .field-legend { font-weight: 540; font-size: 0.9375rem; }
+  .field-legend { padding: 0; margin-bottom: 0.5rem; }
+  .opt { font-weight: 400; color: var(--muted); font-size: 0.875rem; margin-left: 0.25rem; }
+  .hint { font-size: 0.875rem; color: var(--muted); margin-top: -0.125rem; }
+  .hint-after { margin-top: 0; }
+
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"], textarea, select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.6875rem 0.875rem;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  textarea { resize: vertical; min-height: 9.5rem; }
+  .mono-input { font-family: var(--font-mono); }
+  input:hover, textarea:hover, select:hover { border-color: var(--muted); }
+  select {
+    padding-right: 2.5rem;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%235a6270%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+  }
+  input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 1px;
+    border-color: var(--ink);
+  }
+  [data-invalid] input, [data-invalid] textarea, [data-invalid] select { border-color: var(--error); }
+  .field-error { color: var(--error); font-size: 0.875rem; font-weight: 500; }
+  .field-error:empty { display: none; }
+
+
+  .file-input {
+    width: 100%;
+    padding: 0.625rem;
+    background: var(--surface);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .file-input::file-selector-button {
+    margin-right: 0.875rem;
+    min-height: 40px;
+    padding: 0 1rem;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 520;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .file-input:hover::file-selector-button { background: var(--wash); }
+  .file-input:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  .btn-submit { min-height: 52px; padding: 0 1.75rem; font-size: 1.0625rem; }
+  .submit-note { font-size: 0.875rem; }
+
+  .error-summary {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--error);
+    border-radius: var(--radius);
+    background: #fbf1ef;
+  }
+  .error-summary:focus { outline: 2px solid var(--error); outline-offset: 2px; }
+  .summary-title { font-family: var(--font-sans); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; color: var(--error); }
+  .error-summary ul { margin: 0.75rem 0 0; padding-left: 1.125rem; }
+  .error-summary li + li { margin-top: 0.25rem; }
+  .error-summary a { color: var(--error); text-underline-offset: 0.2em; }
+  .error-summary p { margin-top: 0.5rem; }
+
+  .next-list { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid var(--ink); }
+  .next-list li { display: grid; grid-template-columns: 1.75rem 1fr; padding-block: 0.875rem; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+  .next-list .mono { color: var(--muted); font-size: 0.8125rem; padding-top: 0.125rem; }
+  .aside-alt { margin-top: 1.25rem; font-size: 0.9375rem; }
+
+  @media (max-width: 63.99rem) {
+    .rfq { grid-column: 1 / -1; }
+    .form-aside { grid-column: 1 / -1; position: static; order: -1; max-width: 36rem; }
+  }
+  @media (max-width: 40rem) {
+    .fields.two { grid-template-columns: 1fr; }
+    .btn-submit { width: 100%; }
+  }
+</style>

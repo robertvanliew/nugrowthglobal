@@ -1,0 +1,38 @@
+---
+import ProsePage from "../components/ProsePage.astro";
+import { company } from "../config/company";
+import { has, email } from "../lib/facts";
+---
+<ProsePage
+  title="Privacy"
+  metaTitle="Privacy | Nugrowth Global LLC"
+  description="How Nugrowth Global LLC handles the information you send through this website. No cookies, no trackers, no selling of data."
+  lede="We collect only what we need to answer your quote request, and nothing else."
+  slug="privacy"
+  updated="2026-11-26"
+>
+  <h2>What we collect</h2>
+  <p>When you send a quote request we receive the details you type into the form: your name, organization, email, optional phone number, the requirement, the delivery location, any reference number and any file you attach.</p>
+  <p>Our hosting provider keeps standard server logs, such as IP address and time of request, for security and to limit abuse of the form. We do not combine these with your request.</p>
+
+  <h2>What we do not do</h2>
+  <ul>
+    <li>We set no cookies.</li>
+    <li>We use no advertising or tracking scripts.</li>
+    <li>We do not sell, rent or share your information for marketing.</li>
+  </ul>
+  {has(company.plausibleDomain) && (
+    <p>We count page visits with Plausible Analytics, which uses no cookies and collects no personal data.</p>
+  )}
+
+  <h2>How we use it</h2>
+  <p>We use your request to prepare and send a quote, to follow up on that quote and, if you place an order, to fulfill it. The form sends your request to our email inbox through an email delivery service; we do not store it in a separate database.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep quote correspondence for as long as needed to answer it and to meet record-keeping duties for any resulting order. Ask us and we will delete a request that did not lead to an order.</p>
+
+  <h2>Contact</h2>
+  {email
+    ? <p>Questions about privacy: <a href={`mailto:${email}`}>{email}</a>.</p>
+    : <p>Questions about privacy: reply to any email from us, or use the <a href="/request-a-quote">quote form</a> and say so in the request.</p>}
+</ProsePage>

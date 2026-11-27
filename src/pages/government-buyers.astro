@@ -1,0 +1,153 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import VendorDataBlock from "../components/VendorDataBlock.astro";
+import CodeTable from "../components/CodeTable.astro";
+import QuoteBand from "../components/QuoteBand.astro";
+import FaqList from "../components/FaqList.astro";
+import Icon from "../components/Icon.astro";
+import { company } from "../config/company";
+import { has, statusLines, capabilityHref, email, phone, telHref, contactName, pscCodes, nigpCodes } from "../lib/facts";
+import { categories } from "../data/supplies";
+import { faqs, faqSchema } from "../data/faq";
+
+const pageFaqs = faqs["government-buyers"];
+const breadcrumbs = [{ name: "Government buyers", href: "/government-buyers" }];
+
+/** What is sold under each code, derived from the category data */
+const usesFor = (pick: (c: (typeof categories)[number]) => string[]) => {
+  const out: Record<string, string> = {};
+  for (const c of categories) for (const code of pick(c)) out[code] = out[code] ? `${out[code]}; ${c.name}` : c.name;
+  return out;
+};
+const naicsUses = usesFor((c) => c.naics);
+const pscUses = usesFor((c) => c.psc);
+const nigpUses = usesFor((c) => c.nigp);
+const statuses = statusLines();
+---
+<Base
+  title="Government Buyers: UEI, CAGE, NAICS, PSC and NIGP Codes | Nugrowth Global LLC"
+  description="Vendor data for contracting officers and purchase-card holders: legal name, identifiers, NAICS codes, certifications, payment and contact for Nugrowth Global LLC, a Virginia small business supplying maintenance and facility products."
+  breadcrumbs={breadcrumbs}
+  schema={[faqSchema(pageFaqs)]}
+>
+  <PageHeader
+    title="Vendor data for government buyers"
+    lede={`${company.legalName} is a Virginia small business supplying maintenance and facility products to federal, state and local government. Everything on this page is text you can copy.`}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section" aria-labelledby="vdb-title">
+    <div class="wrap grid-12 gb-grid">
+      <div class="gb-side">
+        <h2 id="vdb-title" class="h3">Vendor data block</h2>
+        <p class="muted gb-note">UEI, CAGE and eVA vendor ID appear here as soon as each registration is issued.</p>
+        {capabilityHref && (
+          <a href={capabilityHref} class="arrow-link" download>Download capability statement (PDF) <Icon name="download" size={18} /></a>
+        )}
+      </div>
+      <div class="gb-main">
+        <VendorDataBlock tone="paper" id="gb-vendor" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="naics-title">
+    <div class="wrap grid-12 gb-grid">
+      <div class="gb-side">
+        <h2 id="naics-title" class="h3">NAICS codes</h2>
+        <p class="muted gb-note">The primary code is listed first.</p>
+      </div>
+      <div class="gb-main"><CodeTable kind="NAICS" codes={company.naics} uses={naicsUses} /></div>
+    </div>
+  </section>
+
+  {pscCodes.length > 0 && (
+    <section class="section" aria-labelledby="psc-title">
+      <div class="wrap grid-12 gb-grid">
+        <div class="gb-side">
+          <h2 id="psc-title" class="h3">PSC codes</h2>
+          <p class="muted gb-note">Federal product and service codes.</p>
+        </div>
+        <div class="gb-main"><CodeTable kind="PSC" codes={pscCodes} uses={pscUses} /></div>
+      </div>
+    </section>
+  )}
+
+  {nigpCodes.length > 0 && (
+    <section class="section" aria-labelledby="nigp-title">
+      <div class="wrap grid-12 gb-grid">
+        <div class="gb-side">
+          <h2 id="nigp-title" class="h3">NIGP codes</h2>
+          <p class="muted gb-note">Commodity codes used in Virginia's eVA.</p>
+        </div>
+        <div class="gb-main"><CodeTable kind="NIGP" codes={nigpCodes} uses={nigpUses} /></div>
+      </div>
+    </section>
+  )}
+
+  {statuses.length > 0 && (
+    <section class="section" aria-labelledby="cert-title">
+      <div class="wrap grid-12 gb-grid">
+        <div class="gb-side"><h2 id="cert-title" class="h3">Certifications and registrations</h2></div>
+        <ul class="gb-main plain-list">
+          {statuses.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="pay-title">
+    <div class="wrap grid-12 gb-grid">
+      <div class="gb-side"><h2 id="pay-title" class="h3">{company.acceptsPurchaseCards ? "Small purchases and payment" : "Small purchases"}</h2></div>
+      <div class="gb-main">
+        <ul class="plain-list">
+          <li><strong>Purchase-card buys.</strong> <span class="muted">Quotes for purchase-card buys are returned the same or next business day.</span></li>
+          {company.acceptsPurchaseCards && (
+            <li><strong>Payment.</strong> <span class="muted">Government purchase cards accepted.</span></li>
+          )}
+          <li><strong>Written quotes.</strong> <span class="muted">Every quote is itemized, in writing, with lead time.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="contact-title">
+    <div class="wrap grid-12 gb-grid">
+      <div class="gb-side"><h2 id="contact-title" class="h3">{contactName ? "Direct contact" : "Contact"}</h2></div>
+      <div class="gb-main">
+        <dl class="contact-dl">
+          {contactName && (
+            <div><dt class="label">Contact</dt><dd>{contactName}{has(company.contact.title) && <span class="muted">, {company.contact.title}</span>}</dd></div>
+          )}
+          {email && <div><dt class="label">Email</dt><dd><a class="text-link" href={`mailto:${email}`}>{email}</a></dd></div>}
+          {phone && <div><dt class="label">Phone</dt><dd><a class="text-link mono" href={telHref}>{phone}</a></dd></div>}
+          <div><dt class="label">Quote form</dt><dd><a class="text-link" href="/request-a-quote">Request a quote online</a> <span class="muted">and attach your RFQ.</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <FaqList items={pageFaqs} />
+
+  <QuoteBand />
+</Base>
+
+<style>
+  .gb-grid { row-gap: 1.5rem; }
+  .gb-side { grid-column: 1 / span 4; display: grid; gap: 1rem; align-content: start; justify-items: start; }
+  .gb-main { grid-column: 5 / span 8; }
+  .gb-side h2 { color: var(--navy); }
+  .gb-note { max-width: 32ch; font-size: 0.9375rem; }
+  .plain-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .plain-list li { padding-block: 1rem; border-bottom: 1px solid var(--line); max-width: 64ch; }
+  .plain-list strong { font-weight: 560; }
+  .contact-dl { border-top: 1px solid var(--line); }
+  .contact-dl div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); align-items: baseline; }
+  @media (max-width: 63.99rem) {
+    .gb-side, .gb-main { grid-column: 1 / -1; }
+  }
+  @media (max-width: 47.99rem) {
+    .contact-dl div { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>

@@ -1,0 +1,176 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { company } from "../config/company";
+import { has, siteUrl, sameAs, email, phone } from "../lib/facts";
+
+export interface Crumb { name: string; href: string }
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD objects for this page */
+  schema?: Record<string, unknown>[];
+  /** Inner pages: trail after Home */
+  breadcrumbs?: Crumb[];
+  noindex?: boolean;
+}
+
+const { title, description, schema = [], breadcrumbs, noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const canonical = siteUrl ? `${siteUrl}${path === "/" ? "/" : path}` : "";
+const abs = (p: string) => (siteUrl ? `${siteUrl}${p}` : p);
+
+const id = company.identifiers;
+const identifiers = [
+  id.uei.show && has(id.uei.value) ? { "@type": "PropertyValue", propertyID: "UEI", value: id.uei.value } : null,
+  id.cage.show && has(id.cage.value) ? { "@type": "PropertyValue", propertyID: "CAGE", value: id.cage.value } : null,
+  id.eva.show && has(id.eva.value) ? { "@type": "PropertyValue", propertyID: "eVA Vendor ID", value: id.eva.value } : null,
+].filter(Boolean);
+
+const organization: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${siteUrl || ""}/#organization`,
+  name: company.legalName,
+  legalName: company.legalName,
+  alternateName: company.shortName,
+  description: "Maintenance and facility supplies for government buyers. Virginia small business.",
+  foundingDate: String(company.formedYear),
+  naics: company.naics.map((n) => n.code).join(", "),
+  areaServed: [
+    { "@type": "State", name: "Virginia" },
+    { "@type": "Country", name: "United States" },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    ...(has(company.location.city) ? { addressLocality: company.location.city } : {}),
+    addressRegion: company.location.state,
+    addressCountry: "US",
+  },
+};
+organization.logo = { "@type": "ImageObject", url: abs("/logo.png"), width: 512, height: 512 };
+organization.image = abs("/og.png");
+organization.slogan = "Maintenance and facility supplies for government buyers";
+organization.knowsAbout = [
+  "Government procurement",
+  "Industrial supplies",
+  "Personal protective equipment",
+  "Work gloves",
+  "Hand and power tools",
+  "Fasteners and hardware",
+  "Workwear and uniforms",
+  "High-visibility apparel",
+  "Janitorial supplies",
+  "Paper products",
+];
+if (siteUrl) organization.url = `${siteUrl}/`;
+if (email) organization.email = email;
+if (phone) organization.telephone = phone;
+if (email || phone) {
+  organization.contactPoint = {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    areaServed: "US",
+    availableLanguage: "English",
+    ...(email ? { email } : {}),
+    ...(phone ? { telephone: phone } : {}),
+  };
+}
+if (identifiers.length) organization.identifier = identifiers;
+if (sameAs.length) organization.sameAs = sameAs;
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  name: company.legalName,
+  alternateName: company.shortName,
+  ...(siteUrl ? { url: `${siteUrl}/` } : {}),
+  publisher: { "@id": `${siteUrl}/#organization` },
+  creator: { "@type": "Person", name: "Robert Van Liew", url: "https://robertvanliew.com" },
+  inLanguage: "en-US",
+};
+const webpage = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${canonical || path}#webpage`,
+  name: title,
+  description,
+  ...(canonical ? { url: canonical } : {}),
+  isPartOf: { "@id": `${siteUrl}/#website` },
+  about: { "@id": `${siteUrl}/#organization` },
+  inLanguage: "en-US",
+  ...(breadcrumbs?.length ? { breadcrumb: { "@id": `${canonical || path}#breadcrumb` } } : {}),
+};
+
+const ld: Record<string, unknown>[] = [organization, website, webpage, ...schema];
+if (breadcrumbs?.length) {
+  ld.push({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${canonical || path}#breadcrumb`,
+    itemListElement: [{ name: "Home", href: "/" }, ...breadcrumbs].map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: abs(c.href),
+    })),
+  });
+}
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline src="/js/flag.js"></script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
+    <meta name="author" content={company.legalName} />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="format-detection" content="telephone=no" />
+    {has(company.verification.google) && <meta name="google-site-verification" content={company.verification.google} />}
+    {has(company.verification.bing) && <meta name="msvalidate.01" content={company.verification.bing} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
+    <link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.legalName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={abs("/og.png")} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${company.legalName}: maintenance and facility supplies for government, Virginia small business`} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={abs("/og.png")} />
+
+    {has(company.plausibleDomain) && (
+      <script is:inline defer data-domain={company.plausibleDomain} src="https://plausible.io/js/script.js"></script>
+    )}
+    <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/site.ts";
+    </script>
+  </body>
+</html>

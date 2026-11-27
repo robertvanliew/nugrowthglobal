@@ -1,0 +1,127 @@
+---
+import Icon from "./Icon.astro";
+import { vendorRows } from "../lib/facts";
+
+interface Props {
+  /** "ink": on the dark band. "paper": on the page. "compact": footer. */
+  tone?: "ink" | "paper" | "compact";
+  id?: string;
+}
+const { tone = "paper", id = "vendor-data" } = Astro.props;
+const rows = vendorRows();
+---
+<div class={`vdb vdb--${tone}`} data-copy-scope>
+  <dl class="vdb-list" aria-label="Vendor data">
+    {rows.map((row) => (
+      <div class="vdb-row">
+        <dt class="vdb-label">{row.label}</dt>
+        <dd class="vdb-value">
+          <span class="vdb-text">
+            <span class={row.plain ? "vdb-plain" : "vdb-mono mono"}>{row.value}</span>
+            {row.note && <span class="vdb-note">{row.note}</span>}
+          </span>
+          {row.copy && tone !== "compact" && (
+            <button
+              type="button"
+              class="vdb-copy"
+              data-copy={row.value}
+              data-copy-label={row.label}
+              aria-label={`Copy ${row.label} ${row.value}`}
+            >
+              <span class="vdb-copy-icons" aria-hidden="true">
+                <Icon name="copy" size={16} class="i-copy" />
+                <Icon name="check" size={16} class="i-check" />
+              </span>
+              <span class="vdb-copy-text">Copy</span>
+            </button>
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <p class="sr-only" role="status" aria-live="polite" id={`${id}-status`} data-copy-status></p>
+</div>
+
+<style>
+  .vdb-list { border-top: 1px solid var(--vdb-line); }
+  .vdb { --vdb-line: var(--line); --vdb-label: var(--muted); --vdb-text: var(--ink); --vdb-note: var(--muted); }
+  .vdb--ink { --vdb-line: var(--navy-line); --vdb-label: var(--gold-on-navy); --vdb-text: var(--paper); --vdb-note: var(--navy-muted); }
+
+  .vdb-row {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0.25rem 1.5rem;
+    align-items: center;
+    min-height: 3.5rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--vdb-line);
+  }
+  .vdb-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--vdb-label);
+  }
+  .vdb-value {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--vdb-text);
+    min-width: 0;
+  }
+  .vdb-text {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.875rem;
+    row-gap: 0.125rem;
+    min-width: 0;
+  }
+  .vdb-mono { font-size: 1.0625rem; letter-spacing: 0.01em; }
+  .vdb-plain { font-size: 1rem; }
+  .vdb-note { color: var(--vdb-note); font-size: 0.9375rem; }
+
+  .vdb-copy {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 36px;
+    padding: 0 0.625rem;
+    border: 1px solid var(--vdb-line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--vdb-label);
+    font-size: 0.8125rem;
+    font-weight: 520;
+    cursor: pointer;
+    transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 120ms var(--ease-out);
+    touch-action: manipulation;
+    position: relative;
+  }
+  /* 44px hit area without a 44px-tall chip */
+  .vdb-copy::after { content: ""; position: absolute; inset: -4px; }
+  .vdb-copy:hover { color: var(--vdb-text); border-color: currentColor; }
+  .vdb-copy:active { transform: scale(0.96); }
+  .vdb-copy-icons { position: relative; width: 16px; height: 16px; }
+  .vdb-copy-icons :global(svg) {
+    position: absolute; inset: 0;
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), filter 200ms var(--ease-out);
+  }
+  .vdb-copy-icons :global(.i-check) { opacity: 0; transform: scale(0.6); filter: blur(2px); }
+  .vdb-copy[data-copied] { color: var(--vdb-text); border-color: currentColor; }
+  .vdb-copy[data-copied] .vdb-copy-icons :global(.i-copy) { opacity: 0; transform: scale(0.6); filter: blur(2px); }
+  .vdb-copy[data-copied] .vdb-copy-icons :global(.i-check) { opacity: 1; transform: none; filter: none; }
+
+  /* compact footer variant */
+  .vdb--compact .vdb-row { grid-template-columns: 8rem minmax(0, 1fr); min-height: 0; padding: 0.5rem 0; }
+  .vdb--compact .vdb-mono, .vdb--compact .vdb-plain { font-size: 0.875rem; }
+  .vdb--compact .vdb-note { font-size: 0.8125rem; }
+  .vdb--compact .vdb-label { font-size: 0.75rem; }
+
+  @media (max-width: 34rem) {
+    .vdb-row { grid-template-columns: 1fr; gap: 0.25rem; align-items: start; padding: 0.875rem 0; }
+    .vdb--compact .vdb-row { grid-template-columns: 7rem minmax(0, 1fr); gap: 0.75rem; }
+  }
+</style>

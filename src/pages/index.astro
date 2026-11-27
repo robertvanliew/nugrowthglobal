@@ -1,0 +1,313 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import VendorDataBlock from "../components/VendorDataBlock.astro";
+import QuoteBand from "../components/QuoteBand.astro";
+import { company } from "../config/company";
+import { primaryNaics, capabilityHref, email } from "../lib/facts";
+import { categories } from "../data/supplies";
+
+const steps = [
+  {
+    title: "Send the requirement",
+    body: `Use the quote form${email ? " or email us" : ""}. Attach the RFQ, a spec sheet or a plain list of items and quantities.`,
+  },
+  {
+    title: "Receive a written quote within one business day",
+    body: "Itemized pricing, lead time and the documentation you asked for, in writing.",
+  },
+  {
+    title: "Delivery tracked to your dock",
+    body: "The same contact confirms the order, sends tracking and checks receipt with you.",
+  },
+];
+const reasons = [
+  {
+    title: "One lane, done properly",
+    body: "Maintenance and facility supplies. You know what you are buying and who answers for it.",
+  },
+  {
+    title: "Sourced from authorized distributors, with paperwork",
+    body: "Manufacturer, part number and spec documentation come with the quote when you ask for them.",
+  },
+  {
+    title: "One accountable contact from quote to delivery",
+    body: "The person who quotes your order follows it through to delivery and answers every question about it.",
+  },
+];
+---
+<Base
+  title="Nugrowth Global LLC | Maintenance and Facility Supplies for Government | Virginia Small Business"
+  description="Nugrowth Global LLC supplies hardware and fasteners, safety gear and PPE, workwear and uniforms, and janitorial and paper products to federal, state and local government buyers. Virginia small business. Written quotes within one business day."
+>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="sheet-head">
+        <p><span class="nw">Virginia small business&nbsp;<span aria-hidden="true">·</span></span> <span class="nw">Government supplier</span></p>
+        <p class="sheet-head-r"><span class="sheet-head-name">{company.legalName} <span aria-hidden="true">·</span> </span>Formed {company.formedYear}</p>
+      </div>
+      <div class="grid-12 hero-grid">
+        <div class="hero-main" data-enter>
+          <h1 id="hero-title" class="display hero-title">Maintenance and facility supplies for the people who keep public buildings running</h1>
+          <p class="lede hero-sub">{company.legalName} supplies hardware, safety gear, workwear and janitorial products to federal, state and local buyers.</p>
+          <div class="hero-actions">
+            <a href="/request-a-quote" class="btn btn-primary btn-lg">Request a quote <Icon name="arrow-right" /></a>
+            {capabilityHref && (
+              <a href={capabilityHref} class="arrow-link" download>
+                Download capability statement <Icon name="download" size={18} />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="hero-glance" data-enter>
+          <dl class="glance">
+            <div class="glance-row">
+              <dt>Supplies</dt>
+              <dd>Hardware and fasteners, safety gear and PPE, workwear and uniforms, janitorial and paper</dd>
+            </div>
+            <div class="glance-row">
+              <dt>Buyers</dt>
+              <dd>Federal, state and local government</dd>
+            </div>
+            <div class="glance-row">
+              <dt>Delivery</dt>
+              <dd>Virginia and the United States</dd>
+            </div>
+            <div class="glance-row">
+              <dt>Quote</dt>
+              <dd>Written, within one business day</dd>
+            </div>
+            <div class="glance-row">
+              <dt>Primary NAICS</dt>
+              <dd><span class="mono">{primaryNaics.code}</span></dd>
+            </div>
+          </dl>
+          <a href="/government-buyers" class="arrow-link glance-link">All codes and vendor data <Icon name="arrow-right" size={18} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four categories -->
+  <section class="cats" aria-labelledby="cats-title">
+    <div class="wrap">
+      <h2 id="cats-title" class="sr-only">Supply categories</h2>
+      <div class="cats-grid">
+        {categories.map((c) => (
+          <article class="cat">
+            <div class="cat-top">
+              <h3 class="cat-title"><a href={`/supplies/${c.slug}`}>{c.name}</a></h3>
+              <p class="cat-codes mono" aria-label={`NAICS ${c.naics.join(", ")}`}>{c.naics.join(" · ")}</p>
+            </div>
+            <ul class="cat-list">
+              {c.examples.map((e) => <li>{e}</li>)}
+            </ul>
+            <a href={`/supplies/${c.slug}`} class="arrow-link" aria-hidden="true" tabindex="-1">See {c.name.charAt(0).toLowerCase() + c.name.slice(1)} <Icon name="arrow-right" size={18} /></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Vendor Data Block on the navy band -->
+  <section class="ink-band on-ink" aria-labelledby="verify-title">
+    <div class="wrap grid-12 ink-grid">
+      <div class="ink-copy">
+        <h2 id="verify-title" class="h2">Everything you need to verify us</h2>
+        <p class="ink-lede">Identifiers and codes as text you can copy straight into SAM.gov, eVA or your purchase order. Registration numbers appear here as soon as they are issued.</p>
+        <a href="/government-buyers" class="arrow-link ink-link">Government buyers page <Icon name="arrow-right" size={18} /></a>
+      </div>
+      <div class="ink-block">
+        <VendorDataBlock tone="ink" id="home-vendor" />
+      </div>
+    </div>
+  </section>
+
+  <!-- How buying works -->
+  <section class="section steps-section" aria-labelledby="steps-title">
+    <div class="wrap">
+      <h2 id="steps-title" class="h2 steps-title">How buying works</h2>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step">
+            <span class="step-n mono" aria-hidden="true">{i + 1}</span>
+            <h3 class="h3 step-title">{s.title}</h3>
+            <p class="muted step-body">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Why a focused vendor -->
+  <section class="section why" aria-labelledby="why-title">
+    <div class="wrap grid-12 why-grid">
+      <div class="why-head">
+        <h2 id="why-title" class="h2">Why a focused vendor</h2>
+        <p class="muted why-lede">We are a new firm, formed in {company.formedYear}, and deliberately narrow. Here is what that means for your order.</p>
+      </div>
+      <ul class="why-list">
+        {reasons.map((r) => (
+          <li>
+            <p class="why-title">{r.title}</p>
+            <p class="muted">{r.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <QuoteBand />
+</Base>
+
+<style>
+  /* Hero */
+  .hero { padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(4rem, 8vw, 7rem); }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    flex-wrap: wrap;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--navy);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .sheet-head p:first-child { color: var(--ink); }
+  .sheet-head .nw { white-space: nowrap; }
+  .hero-grid { padding-top: clamp(2.5rem, 6vw, 5.5rem); row-gap: 3.5rem; align-items: end; }
+  .hero-main { grid-column: 1 / span 8; }
+  .hero-title { max-width: 16ch; color: var(--navy); }
+  .hero-sub { margin-top: clamp(1.5rem, 2.5vw, 2rem); max-width: 46ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(2rem, 3vw, 2.75rem); }
+  .btn-lg { min-height: 52px; padding: 0 1.625rem; font-size: 1.0625rem; }
+
+  .hero-glance { grid-column: 9 / span 4; }
+  .glance { border-top: 1px solid var(--navy); }
+  .glance-row {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.8125rem;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .glance dt { font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
+  .glance dd { font-size: 0.9375rem; line-height: 1.45; }
+  .glance .mono { font-size: 1rem; }
+  .glance-link { margin-top: 0.75rem; font-size: 0.9375rem; }
+
+  /* Four categories: a 2x2 grid drawn with hairlines, no boxes */
+  .cats { border-top: 1px solid var(--line); }
+  .cats-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .cat {
+    display: flex;
+    flex-direction: column;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    position: relative;
+  }
+  .cat:nth-child(odd) { padding-right: clamp(2rem, 5vw, 5rem); border-right: 1px solid var(--line); }
+  .cat:nth-child(even) { padding-left: clamp(2rem, 5vw, 5rem); }
+  .cat:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  .cat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .cat-title {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.022em;
+    font-weight: 400;
+    font-variation-settings: "opsz" 60;
+    color: var(--navy);
+  }
+  .cat-title a { text-decoration: none; }
+  /* The whole cell is the link target; the title link carries the name */
+  .cat-title a::after { content: ""; position: absolute; inset: 0; }
+  .cat-codes { font-size: 0.8125rem; color: var(--muted); }
+  .cat-list { list-style: none; margin: 1.5rem 0 1.5rem; padding: 0; border-top: 1px solid var(--line); flex: 1; }
+  .cat-list li { display: flex; align-items: center; min-height: 3rem; border-bottom: 1px solid var(--line); font-size: 1rem; }
+  .cat > .arrow-link { align-self: flex-start; pointer-events: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .cat:hover .cat-title { color: var(--navy-deep); }
+    .cat:hover .arrow-link { background-size: calc(100% - 1.5rem) 1px; }
+    .cat:hover .arrow-link :global(svg) { transform: translateX(3px); }
+  }
+  .cat:focus-within { outline: 2px solid var(--navy); outline-offset: -2px; }
+  .cat-title a:focus-visible { outline: none; }
+
+  /* Navy band */
+  .ink-band {
+    background: var(--navy);
+    color: var(--paper);
+    padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  }
+  .ink-grid { row-gap: 3rem; align-items: start; }
+  .ink-copy { grid-column: 1 / span 5; }
+  .ink-lede { margin-top: 1.5rem; color: var(--navy-muted); max-width: 40ch; }
+  .ink-link { margin-top: 1.5rem; color: var(--paper); }
+  .ink-link:hover { color: #fff; }
+  .ink-block { grid-column: 7 / span 6; }
+
+  /* Steps */
+  .steps-title { max-width: 18ch; color: var(--navy); }
+  .steps {
+    list-style: none;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .step { position: relative; padding-top: 2.25rem; border-top: 1px solid var(--navy); }
+  .step-n {
+    position: absolute;
+    top: -0.8125rem;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 1.625rem;
+    height: 1.625rem;
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    font-size: 0.75rem;
+    color: var(--navy);
+  }
+  .step-title { max-width: 18ch; }
+  .step-body { margin-top: 0.875rem; max-width: 36ch; }
+
+  /* Why */
+  .why-grid { row-gap: 2.5rem; }
+  .why-head { grid-column: 1 / span 4; }
+  .why-head h2 { color: var(--navy); }
+  .why-lede { margin-top: 1.25rem; max-width: 34ch; }
+  .why-list { grid-column: 6 / span 7; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .why-list li { padding-block: 1.75rem; border-bottom: 1px solid var(--line); display: grid; gap: 0.5rem; }
+  .why-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    font-variation-settings: "opsz" 40;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 63.99rem) {
+    .hero-main, .hero-glance { grid-column: 1 / -1; }
+    .hero-glance { max-width: 36rem; }
+    .ink-copy, .ink-block { grid-column: 1 / -1; }
+    .why-head, .why-list { grid-column: 1 / -1; }
+  }
+  @media (max-width: 47.99rem) {
+    .cats-grid { grid-template-columns: 1fr; }
+    .cat:nth-child(odd) { padding-right: 0; border-right: 0; }
+    .cat:nth-child(even) { padding-left: 0; }
+    .cat:not(:last-child) { border-bottom: 1px solid var(--line); }
+    .steps { grid-template-columns: 1fr; row-gap: 2.75rem; }
+    .sheet-head { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+    .sheet-head-name { display: none; }
+    .hero-actions .btn { width: 100%; }
+  }
+</style>

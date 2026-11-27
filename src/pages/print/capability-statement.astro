@@ -1,0 +1,163 @@
+---
+/**
+ * Source page for the capability statement PDF (US Letter, one page).
+ * Built from src/config/company.ts, so the site and the statement cannot disagree.
+ * Render with `npm run pdf`. Not linked from the site; noindex.
+ */
+import "../../styles/global.css";
+import { company } from "../../config/company";
+import { categories } from "../../data/supplies";
+import { has, primaryNaics, otherNaics, statusLines, email, phone, contactName, locationLine, pscCodes, nigpCodes, siteHost } from "../../lib/facts";
+
+const id = company.identifiers;
+const founder = company.founder.background.filter((d) => has(d));
+const data: { label: string; value: string; mono?: boolean }[] = [{ label: "Legal name", value: company.legalName }];
+if (id.uei.show && has(id.uei.value)) data.push({ label: "UEI", value: id.uei.value, mono: true });
+if (id.cage.show && has(id.cage.value)) data.push({ label: "CAGE", value: id.cage.value, mono: true });
+if (id.eva.show && has(id.eva.value)) data.push({ label: "eVA vendor ID", value: id.eva.value, mono: true });
+data.push({ label: "Primary NAICS", value: `${primaryNaics.code}`, mono: true });
+data.push({ label: "Secondary NAICS", value: otherNaics.map((n) => n.code).join(", "), mono: true });
+if (pscCodes.length) data.push({ label: "PSC", value: pscCodes.map((n) => n.code).join(", "), mono: true });
+if (nigpCodes.length) data.push({ label: "NIGP", value: nigpCodes.map((n) => n.code).join(", "), mono: true });
+for (const s of statusLines()) data.push({ label: "Certification", value: s });
+if (company.acceptsPurchaseCards) data.push({ label: "Payment", value: "Government purchase cards accepted" });
+data.push({ label: "Formed", value: `${company.formedYear}, Virginia`, mono: false });
+
+const contact: { label: string; value: string }[] = [];
+if (contactName) contact.push({ label: "Contact", value: has(company.contact.title) ? `${contactName}, ${company.contact.title}` : contactName });
+if (email) contact.push({ label: "Email", value: email });
+if (phone) contact.push({ label: "Phone", value: phone });
+if (locationLine) contact.push({ label: "Location", value: locationLine });
+if (siteHost) contact.push({ label: "Web", value: `https://${siteHost}` });
+
+const differentiators = [
+  { t: "One focused lane", d: "Maintenance and facility supplies only, so every quote stays inside what we know." },
+  { t: "Authorized-distributor sourcing", d: "Manufacturer, part number and spec documentation provided with the quote on request." },
+  { t: "One accountable contact", d: "Written, itemized quotes within one business day, and the same person from quote to delivery." },
+];
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{company.legalName} Capability Statement</title>
+  </head>
+  <body class="cs">
+    <article class="sheet">
+      <header class="cs-head">
+        <div class="cs-brand">
+          <p class="cs-wordmark">{company.logo.markOnNavy ? <img src={company.logo.markOnNavy} alt="" class="cs-logo" /> : <span class="cs-mark" aria-hidden="true"></span>}Nugrowth Global</p>
+          <p class="cs-pos">Maintenance and facility supplies for government buyers. Virginia small business.</p>
+        </div>
+        <div class="cs-title">
+          <p class="cs-legal">{company.legalName}</p>
+          <h1>Capability Statement</h1>
+        </div>
+      </header>
+
+      <div class="cs-body">
+        <div class="cs-main">
+          <section>
+            <h2>Core competencies</h2>
+            <dl class="cs-comp">
+              {categories.map((c) => (
+                <div><dt>{c.name}</dt><dd>{c.summary}</dd></div>
+              ))}
+            </dl>
+          </section>
+
+          <section>
+            <h2>Differentiators</h2>
+            <ul class="cs-diff">
+              {differentiators.map((d) => <li><strong>{d.t}.</strong> {d.d}</li>)}
+            </ul>
+          </section>
+
+          {founder.length > 0 && (
+            <section>
+              <h2>Experience</h2>
+              <p>{founder.join(" ")}</p>
+            </section>
+          )}
+        </div>
+
+        <aside class="cs-data">
+          <h2>Company data</h2>
+          <dl>
+            {data.map((r) => (
+              <div><dt>{r.label}</dt><dd class:list={{ mono: r.mono }}>{r.value}</dd></div>
+            ))}
+          </dl>
+        </aside>
+      </div>
+
+      {contact.length > 0 && (
+        <footer class="cs-contact">
+          {contact.map((c) => (
+            <p><span>{c.label}</span> {c.value}</p>
+          ))}
+        </footer>
+      )}
+    </article>
+  </body>
+</html>
+
+<style is:global>
+  @page { size: Letter; margin: 0; }
+  html, body.cs { background: #fff; }
+  body.cs { display: block; min-height: 0; font-size: 10pt; line-height: 1.45; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 8.5in; height: 11in; display: flex; flex-direction: column; overflow: hidden; background: var(--paper); }
+  .cs-head {
+    background: var(--navy);
+    color: var(--paper);
+    padding: 0.55in 0.6in 0.4in;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.4in;
+    border-bottom: 3px solid var(--gold);
+  }
+  .cs-wordmark { font-family: var(--font-display); font-size: 17pt; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; display: flex; align-items: center; gap: 9pt; }
+  .cs-mark { width: 9pt; height: 9pt; background: var(--gold); display: inline-block; }
+  .cs-logo { height: 0.5in; width: auto; margin-right: 4pt; }
+  .cs-pos { margin-top: 8pt; color: var(--navy-muted); font-size: 9.5pt; max-width: 3.4in; }
+  .cs-title { text-align: right; }
+  .cs-legal { color: var(--gold-on-navy); font-size: 9pt; font-weight: 500; }
+  .cs-title h1 { font-family: var(--font-display); font-weight: 400; font-size: 26pt; line-height: 1.05; letter-spacing: -0.02em; margin-top: 4pt; color: var(--paper); font-variation-settings: "opsz" 48; }
+
+  .cs-body { flex: 1; display: grid; grid-template-columns: 1fr 2.75in; gap: 0.4in; padding: 0.45in 0.6in 0.3in; }
+  .cs h2 { font-family: var(--font-display); font-size: 13pt; font-weight: 500; color: var(--navy); letter-spacing: -0.005em; padding-bottom: 5pt; border-bottom: 1px solid var(--navy); margin-bottom: 8pt; font-variation-settings: "opsz" 24; }
+  .cs-main section + section { margin-top: 0.3in; }
+  .cs-comp div { padding: 6pt 0; border-bottom: 1px solid var(--line); }
+  .cs-comp dt { font-weight: 600; color: var(--ink); }
+  .cs-comp dd { color: var(--muted); }
+  .cs-diff { list-style: none; padding: 0; margin: 0; }
+  .cs-diff li { padding: 6pt 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .cs-diff strong { color: var(--ink); font-weight: 600; }
+  .cs-main p { color: var(--ink); }
+
+  .cs-data dl div { padding: 6pt 0; border-bottom: 1px solid var(--line); display: grid; gap: 1pt; }
+  .cs-data dt { font-size: 8pt; font-weight: 500; color: var(--muted); }
+  .cs-data dd { font-size: 10pt; }
+  .cs-data dd.mono { font-family: var(--font-mono); font-size: 10pt; }
+
+  .cs-contact {
+    background: var(--navy);
+    color: var(--paper);
+    padding: 0.22in 0.6in;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4pt 0.35in;
+    font-size: 9.5pt;
+  }
+  .cs-contact span { color: var(--gold-on-navy); margin-right: 4pt; font-weight: 500; }
+  @media screen {
+    body.cs { padding: 24px; background: #e9e7e1; }
+    .sheet { margin: 0 auto; box-shadow: 0 2px 12px rgba(0,0,0,0.12); }
+  }
+  @media print {
+    body.cs { padding: 0; }
+    .sheet { box-shadow: none; }
+  }
+</style>

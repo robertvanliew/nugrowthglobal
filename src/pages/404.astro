@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Page Not Found | Nugrowth Global LLC" description="This page does not exist." noindex>
+  <section class="nf">
+    <div class="wrap">
+      <p class="mono nf-code">404</p>
+      <h1 class="display nf-title">Page not found</h1>
+      <ul class="nf-links">
+        <li><a class="text-link" href="/">Home</a></li>
+        <li><a class="text-link" href="/supplies">Supplies</a></li>
+        <li><a class="text-link" href="/government-buyers">Government buyers</a></li>
+        <li><a class="text-link" href="/request-a-quote">Request a quote</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding-block: clamp(4rem, 10vw, 9rem); }
+  .nf-code { color: var(--muted); }
+  .nf-title { margin-top: 1rem; max-width: 14ch; }
+  .nf-links { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+  .nf-links a { display: inline-flex; min-height: 44px; align-items: center; }
+</style>

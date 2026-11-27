@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  title?: string;
+  body?: string;
+}
+const {
+  title = "Written quotes within one business day",
+  body = "A part number, a spec sheet, a size list or a solicitation number is enough to start. The quote comes back to you in writing.",
+} = Astro.props;
+---
+<section class="quote-band" aria-labelledby="quote-band-title">
+  <div class="wrap grid-12 quote-grid">
+    <h2 id="quote-band-title" class="h2 quote-title">{title}</h2>
+    <div class="quote-side">
+      <p class="muted">{body}</p>
+      <a href="/request-a-quote" class="btn btn-primary">Request a quote <Icon name="arrow-right" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quote-band { padding-block: var(--section); border-top: 1px solid var(--line); }
+  .quote-grid { row-gap: 2rem; align-items: end; }
+  .quote-title { grid-column: 1 / span 7; max-width: 20ch; }
+  .quote-side { grid-column: 9 / span 4; display: grid; gap: 1.5rem; justify-items: start; }
+  @media (max-width: 63.99rem) {
+    .quote-title, .quote-side { grid-column: 1 / -1; }
+  }
+</style>

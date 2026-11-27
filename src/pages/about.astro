@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import QuoteBand from "../components/QuoteBand.astro";
+import { company } from "../config/company";
+import { has, locationLine } from "../lib/facts";
+
+const breadcrumbs = [{ name: "About", href: "/about" }];
+const founderDetails = company.founder.background.filter((d) => has(d));
+const founderName = has(company.founder.name) ? company.founder.name : "";
+const veteran = company.registrations.veteranOwned;
+---
+<Base
+  title="About Nugrowth Global LLC | Virginia Small Business Formed in 2026"
+  description="Nugrowth Global LLC is a Virginia small business, formed in 2026, supplying maintenance and facility products to government buyers: hardware, safety gear, workwear and janitorial supplies."
+  breadcrumbs={breadcrumbs}
+>
+  <PageHeader title="A new firm, deliberately narrow" breadcrumbs={breadcrumbs}>
+    <dl slot="aside" class="facts">
+      <div><dt class="label">Legal name</dt><dd>{company.legalName}</dd></div>
+      <div><dt class="label">Formed</dt><dd class="mono">{company.formedYear}</dd></div>
+      <div><dt class="label">Based in</dt><dd>{locationLine || "Virginia"}</dd></div>
+      {veteran && <div><dt class="label">Ownership</dt><dd>Veteran-owned small business</dd></div>}
+    </dl>
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap grid-12">
+      <div class="about-body prose">
+        <p class="about-first">{company.legalName} supplies what keeps a public building maintained, stocked and safe. We sell hardware and fasteners, safety gear and PPE, workwear and uniforms, and janitorial and paper supplies to federal, state and local government buyers.</p>
+
+        {founderDetails.length > 0 && (
+          <p>{founderName ? `${founderName} founded the company after a career in logistics. ` : "The company's founder comes from logistics. "}{founderDetails.join(" ")}</p>
+        )}
+
+        <p>We formed the company in {company.formedYear}. We are new, and we say so: there is no past-performance list on this site because we have not built one yet. What we do offer is a narrow scope, written quotes within one business day, sourcing through authorized distributors with the paperwork to match, and one person accountable for your order from quote to delivery.</p>
+
+        <p>If your requirement falls outside maintenance and facility supplies, we tell you the same day.</p>
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand />
+</Base>
+
+<style>
+  .facts { border-top: 1px solid var(--ink); }
+  .facts div { padding-block: 0.875rem; border-bottom: 1px solid var(--line); display: grid; gap: 0.25rem; }
+  .facts dd { font-size: 0.9375rem; }
+  .about-body { grid-column: 1 / span 8; max-width: 64ch; }
+  .about-first {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 32;
+  }
+  .about-body p + p { margin-top: 1.5em; }
+  @media (max-width: 63.99rem) { .about-body { grid-column: 1 / -1; } }
+</style>

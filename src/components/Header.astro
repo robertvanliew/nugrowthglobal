@@ -1,0 +1,206 @@
+---
+import Icon from "./Icon.astro";
+import { company } from "../config/company";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const nav = [
+  { href: "/supplies", label: "Supplies" },
+  { href: "/government-buyers", label: "Government Buyers" },
+  { href: "/about", label: "About" },
+];
+const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
+const onQuote = path.startsWith("/request-a-quote");
+---
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a href="/" class="wordmark" aria-label={`${company.legalName}, home`}>
+
+      {company.logo.mark
+        ? <img class="wordmark-logo" src={company.logo.mark} alt="" width="34" height="35" />
+        : <span class="wordmark-mark" aria-hidden="true"></span>}
+      <span class="wordmark-text">Nugrowth Global</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list" id="site-nav" data-nav>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} class="nav-link" aria-current={isCurrent(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li class="nav-cta-mobile">
+          <a href="/request-a-quote" class="btn btn-primary" aria-current={onQuote ? "page" : undefined}>
+            Request a quote <Icon name="arrow-right" size={18} />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <a href="/request-a-quote" class="btn btn-primary header-cta" aria-current={onQuote ? "page" : undefined}>
+      Request a quote
+    </a>
+
+    <button type="button" class="menu-btn" aria-controls="site-nav" aria-expanded="false" data-menu-btn>
+      <span class="menu-btn-label" data-menu-label>Menu</span>
+      <span class="menu-icons" aria-hidden="true">
+        <Icon name="menu" size={20} class="i-menu" />
+        <Icon name="close" size={20} class="i-close" />
+      </span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+  }
+  .site-header[data-compact] { border-bottom-color: var(--line); }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: var(--header-h);
+    transition: height 220ms var(--ease-out);
+  }
+  .site-header[data-compact] .header-inner { height: 3.75rem; }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .wordmark-mark {
+    width: 0.625rem;
+    height: 0.625rem;
+    background: var(--gold);
+    border-radius: 1px;
+    transform: translateY(1px);
+  }
+  .wordmark-text {
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-variation-settings: "opsz" 24;
+    white-space: nowrap;
+  }
+  .wordmark-logo { display: block; height: 34px; width: auto; }
+  @media (max-width: 30rem) {
+    .header-inner { gap: 0.75rem; }
+    .wordmark { gap: 0.5rem; min-width: 0; }
+    .wordmark-text { font-size: 1rem; letter-spacing: 0.07em; }
+    .wordmark-logo { height: 28px; }
+  }
+
+  .nav-list { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 480;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: color 160ms var(--ease-out);
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 9px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover::after { transform: scaleX(1); }
+  }
+  .nav-link[aria-current="page"] { color: var(--navy); }
+  .nav-link[aria-current="page"]::after { transform: scaleX(1); background: var(--navy); }
+
+  .header-cta { min-height: 42px; padding: 0 1.125rem; font-size: 0.9375rem; }
+  .nav-cta-mobile { display: none; }
+
+  .menu-btn {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 0.5rem 0 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 0.9375rem;
+    font-weight: 520;
+    cursor: pointer;
+  }
+  .menu-icons { position: relative; width: 20px; height: 20px; }
+  .menu-icons :global(svg) { position: absolute; inset: 0; transition: opacity 160ms var(--ease-out), transform 200ms var(--ease-out); }
+  .menu-icons :global(.i-close) { opacity: 0; transform: rotate(-45deg); }
+  .menu-btn[aria-expanded="true"] .menu-icons :global(.i-menu) { opacity: 0; transform: rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-icons :global(.i-close) { opacity: 1; transform: none; }
+
+  @media (max-width: 63.99rem) {
+    .header-cta { display: none; }
+    .menu-btn { display: inline-flex; }
+    .nav-list {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 1rem var(--gutter) 2rem;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      overflow-y: auto;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-out), visibility 0s linear 240ms;
+    }
+    .site-header[data-compact] .nav-list { inset-block-start: 3.75rem; }
+    .nav-list[data-open] {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-out), visibility 0s;
+    }
+    .nav-link {
+      width: 100%;
+      min-height: 60px;
+      padding: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      font-family: var(--font-display);
+      font-size: 1.625rem;
+      font-weight: 420;
+      letter-spacing: -0.01em;
+    }
+    .nav-link::after { display: none; }
+    .nav-cta-mobile { display: block; margin-top: 1.5rem; }
+    .nav-cta-mobile .btn { width: 100%; min-height: 52px; }
+  }
+  @media (max-width: 22rem) {
+    .menu-btn-label { display: none; }
+    .wordmark-text { font-size: 0.9375rem; letter-spacing: 0.05em; }
+  }
+</style>

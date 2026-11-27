@@ -1,0 +1,65 @@
+---
+import type { Crumb } from "../layouts/Base.astro";
+
+interface Props {
+  title: string;
+  lede?: string;
+  breadcrumbs?: Crumb[];
+}
+const { title, lede, breadcrumbs = [] } = Astro.props;
+const hasAside = Astro.slots.has("aside");
+---
+<section class="page-head">
+  <div class="wrap">
+    {breadcrumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          {breadcrumbs.map((c, i) => (
+            <li>
+              {i === breadcrumbs.length - 1
+                ? <span aria-current="page">{c.name}</span>
+                : <a href={c.href}>{c.name}</a>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <div class:list={["grid-12 page-head-grid", { "has-aside": hasAside }]}>
+      <div class="page-head-main" data-enter>
+        <h1 class="page-title">{title}</h1>
+        {lede && <p class="lede page-lede">{lede}</p>}
+        <slot />
+      </div>
+      {hasAside && <aside class="page-head-aside"><slot name="aside" /></aside>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-head { padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5.5rem); border-bottom: 1px solid var(--line); }
+  .crumbs { margin-bottom: clamp(2rem, 4vw, 3.5rem); padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0 0.5rem; list-style: none; margin: 0; padding: 0; font-size: 0.8125rem; color: var(--muted); }
+  .crumbs li { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .crumbs li + li::before { content: "/"; color: var(--line-strong); }
+  .crumbs a { color: var(--muted); text-decoration: none; display: inline-flex; min-height: 32px; align-items: center; }
+  .crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+  .crumbs [aria-current] { color: var(--ink); }
+
+  .page-head-grid { row-gap: 2.5rem; align-items: end; }
+  .page-head-main { grid-column: 1 / span 8; }
+  .has-aside .page-head-main { grid-column: 1 / span 7; }
+  .page-head-aside { grid-column: 9 / span 4; }
+  .page-title {
+    font-size: clamp(2.375rem, 5vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -0.026em;
+    font-weight: 400;
+    font-variation-settings: "opsz" 72;
+    max-width: 18ch;
+  }
+  .page-lede { margin-top: 1.5rem; }
+  @media (max-width: 63.99rem) {
+    .page-head-main, .has-aside .page-head-main, .page-head-aside { grid-column: 1 / -1; }
+  }
+</style>

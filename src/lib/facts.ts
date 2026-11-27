@@ -1,0 +1,86 @@
+import { company } from "../config/company";
+
+/** True only for a real value: not empty, not a {{PLACEHOLDER}}, not "pending". */
+export function has(value: string | undefined | null): value is string {
+  if (!value) return false;
+  const v = value.trim();
+  if (!v) return false;
+  if (/\{\{.*\}\}/.test(v)) return false;
+  if (/^(pending|tbd|tba|n\/a|xx+)$/i.test(v)) return false;
+  return true;
+}
+
+/**
+ * Absolute site URL for canonicals, sitemap and schema.
+ * Order: company.domain, then SITE_URL at build time, then Vercel's production domain.
+ */
+const env = typeof process !== "undefined" ? process.env : ({} as Record<string, string | undefined>);
+const rawHost = [company.domain, env.SITE_URL, env.VERCEL_PROJECT_PRODUCTION_URL].find((v) => has(v)) ?? "";
+export const siteUrl = rawHost ? `https://${rawHost.replace(/^https?:\/\//, "").replace(/\/$/, "")}` : "";
+
+export const sameAs = Object.values(company.profiles).filter((v) => has(v) && /^https:\/\//.test(v));
+
+/** The only email ever shown: must be on the company domain. */
+export const email =
+  has(company.email) && has(company.domain) && company.email.toLowerCase().endsWith(`@${company.domain.toLowerCase()}`)
+    ? company.email
+    : "";
+export const phone = has(company.phone) ? company.phone : "";
+export const telHref = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "";
+export const contactName = has(company.contact.name) ? company.contact.name : "";
+export const siteHost = has(company.domain) ? company.domain : "";
+
+/** PSC and NIGP render only after Keith verifies them. */
+export const pscCodes = company.codesVerified ? company.psc : [];
+export const nigpCodes = company.codesVerified ? company.nigp : [];
+export const naicsLabel = (code: string) => company.naics.find((n) => n.code === code)?.label ?? "";
+export const pscLabel = (code: string) => company.psc.find((n) => n.code === code)?.label ?? "";
+export const nigpLabel = (code: string) => company.nigp.find((n) => n.code === code)?.label ?? "";
+
+export const primaryNaics = company.naics.find((n) => n.primary) ?? company.naics[0];
+export const otherNaics = company.naics.filter((n) => n !== primaryNaics);
+
+export const locationLine = has(company.location.city)
+  ? `${company.location.city}, ${company.location.stateName}`
+  : "";
+
+export const capabilityHref = company.capabilityStatement.available ? company.capabilityStatement.path : "";
+
+export interface DataRow {
+  label: string;
+  value: string;
+  /** Secondary text set in sans after the mono value */
+  note?: string;
+  /** Mono value with a copy control */
+  copy?: boolean;
+  /** Render value in sans instead of mono */
+  plain?: boolean;
+}
+
+/** Status lines, each only when its flag is true. */
+export function statusLines(): string[] {
+  const r = company.registrations;
+  const lines: string[] = [];
+  if (r.swamCertified && r.microCertified) lines.push("Virginia SWaM-certified micro business");
+  else if (r.swamCertified) lines.push("Virginia SWaM-certified small business");
+  if (r.samActive) lines.push("Active registration in SAM.gov");
+  if (r.evaRegistered) lines.push("Registered vendor in eVA");
+  if (r.veteranOwned) lines.push("Veteran-owned small business");
+  return lines;
+}
+
+/** Rows of the Vendor Data Block. Every row is flag- or value-driven. */
+export function vendorRows(): DataRow[] {
+  const id = company.identifiers;
+  const rows: DataRow[] = [{ label: "Legal name", value: company.legalName, plain: true }];
+  if (id.uei.show && has(id.uei.value)) rows.push({ label: "UEI", value: id.uei.value, copy: true });
+  if (id.cage.show && has(id.cage.value)) rows.push({ label: "CAGE", value: id.cage.value, copy: true });
+  if (id.eva.show && has(id.eva.value)) rows.push({ label: "eVA vendor ID", value: id.eva.value, copy: true });
+  rows.push({ label: "Primary NAICS", value: primaryNaics.code, note: primaryNaics.label, copy: true });
+  if (otherNaics.length) rows.push({ label: "Also", value: otherNaics.map((n) => n.code).join(" · ") });
+  for (const s of statusLines()) rows.push({ label: "Status", value: s, plain: true });
+  if (company.acceptsPurchaseCards) rows.push({ label: "Payment", value: "Government purchase cards accepted", plain: true });
+  if (has(locationLine)) rows.push({ label: "Location", value: locationLine, plain: true });
+  rows.push({ label: "Formed", value: String(company.formedYear) });
+  return rows;
+}
