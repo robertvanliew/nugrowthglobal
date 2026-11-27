@@ -13,7 +13,8 @@
  */
 import { company } from "../src/config/company.js";
 import { validateFields, validateFile, FIELD_LABELS, categoryLabel, type QuoteFields, type Errors } from "../src/lib/quote-rules.js";
-import { email as companyEmail } from "../src/lib/facts.js";
+import { email as companyEmail, siteUrl } from "../src/lib/facts.js";
+import { notificationEmail, confirmationEmail, quoteRef, nextBusinessDay, prettyDate, type EmailContext } from "./_emails.js";
 
 export const config = { maxDuration: 15 };
 
@@ -52,8 +53,6 @@ async function rateLimited(ip: string): Promise<boolean> {
   return hits.length > RATE_LIMIT;
 }
 
-const esc = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
 
 function wantsJson(req: Request) {
@@ -131,26 +130,38 @@ export async function POST(req: Request): Promise<Response> {
   const catLabel = categoryLabel(fields.category) || "Supplies";
   const rows = (Object.keys(FIELD_LABELS) as (keyof typeof FIELD_LABELS)[])
     .filter((k) => k !== "file")
-    .map((k) => [FIELD_LABELS[k], k === "category" ? catLabel : fields[k as keyof QuoteFields]] as const)
+    .map((k) => [FIELD_LABELS[k], k === "category" ? catLabel : k === "neededBy" ? prettyDate(fields.neededBy) : fields[k as keyof QuoteFields]] as [string, string])
     .filter(([, v]) => v);
 
-  const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n") + (upload ? `\n\nAttachment: ${upload.name}` : "");
-  const html = `<table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${rows
-    .map(([k, v]) => `<tr><td style="color:#5C645F;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`)
-    .join("")}</table>${upload ? `<p style="font-family:Arial,sans-serif;font-size:14px">Attachment: ${esc(upload.name)}</p>` : ""}`;
+  const receivedAt = new Date();
+  const ctx: EmailContext = {
+    siteUrl: siteUrl || "https://nugrowthglobal.com",
+    legalName: company.legalName,
+    companyEmail,
+    ref: quoteRef(receivedAt),
+    receivedAt,
+    respondBy: nextBusinessDay(receivedAt),
+    categoryLabel: catLabel,
+    rows,
+    buyerName: oneLine(fields.name),
+    buyerEmail: fields.email,
+    organization: oneLine(fields.organization),
+    attachmentName: upload ? oneLine(upload.name) : undefined,
+  };
 
   const attachments = upload
     ? [{ filename: oneLine(upload.name).replace(/[^\w.\- ]/g, "_").slice(0, 120) || "rfq.pdf", content: Buffer.from(await upload.arrayBuffer()).toString("base64") }]
     : undefined;
 
+  const note = notificationEmail(ctx);
   const subjectRef = fields.reference ? ` [${oneLine(fields.reference)}]` : "";
   const notified = await sendEmail({
     from,
     to: [to],
     reply_to: fields.email,
-    subject: oneLine(`Quote request: ${catLabel}, ${fields.organization}${subjectRef}`).slice(0, 200),
-    text,
-    html,
+    subject: oneLine(note.subject + subjectRef).slice(0, 200),
+    text: note.text,
+    html: note.html,
     attachments,
   });
   if (!notified) {
@@ -158,15 +169,14 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   // Auto-reply. A failure here does not fail the request: the company already has it.
-  const contactLine = companyEmail
-    ? `\nIf you need to add anything, reply to this email or write to ${companyEmail}.`
-    : "\nIf you need to add anything, reply to this email.";
+  const conf = confirmationEmail(ctx);
   await sendEmail({
     from,
     to: [fields.email],
     ...(companyEmail ? { reply_to: companyEmail } : {}),
-    subject: `We received your quote request — ${company.legalName}`,
-    text: `Hello ${oneLine(fields.name)},\n\nThank you. We received your quote request for ${catLabel.toLowerCase()} and will send a written quote within one business day.${contactLine}\n\nWhat you sent:\n\n${text}\n\n${company.legalName}`,
+    subject: conf.subject,
+    text: conf.text,
+    html: conf.html,
   }).catch(() => false);
 
   return reply(req, 200, { ok: true });
