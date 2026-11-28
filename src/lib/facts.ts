@@ -84,3 +84,7 @@ export function vendorRows(): DataRow[] {
   rows.push({ label: "Formed", value: String(company.formedYear) });
   return rows;
 }
+
+/** Clean URL path for a page: "/supplies/safety-ppe.html" -> "/supplies/safety-ppe", "/index.html" -> "/" */
+export const cleanPath = (pathname: string) =>
+  pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";

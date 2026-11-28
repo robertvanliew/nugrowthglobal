@@ -36,9 +36,9 @@ export const categories: SupplyCategory[] = [
     naics: ["423710"],
     psc: ["5305", "5306", "5310"],
     nigp: ["320-00", "445-00", "450-00"],
-    title: "Hardware and Fasteners for Government Buyers | Nugrowth Global LLC",
+    title: "Hardware and Fasteners for Government | Nugrowth Global",
     metaDescription:
-      "Bolts, nuts, screws, anchors, threaded rod, hand and power tools and general hardware for government maintenance and facilities teams. Quoted within one business day by Nugrowth Global LLC, a Virginia small business.",
+      "Bolts, nuts, screws, anchors, threaded rod and hand and power tools for government maintenance teams. Virginia small business. Quoted in one business day.",
     intro:
       "Nugrowth Global supplies hardware and fasteners to government maintenance, facilities and fleet teams: hex bolts and cap screws, nuts and washers, machine and sheet-metal screws, concrete anchors, threaded rod, hand and power tools and general hardware. Send a part number, a drawing callout or a list of sizes, and we quote to that exact spec.",
     items: [
@@ -60,9 +60,9 @@ export const categories: SupplyCategory[] = [
     naics: ["423840"],
     psc: ["6230"],
     nigp: ["345-00"],
-    title: "Safety Gear and PPE for Government Buyers | Nugrowth Global LLC",
+    title: "Safety Gear and PPE for Government | Nugrowth Global",
     metaDescription:
-      "Work and disposable gloves, safety glasses, hearing protection, respirators, first aid kits and portable lighting for government agencies. Quoted within one business day by Nugrowth Global LLC, a Virginia small business.",
+      "Gloves, safety glasses, hearing protection, N95 respirators, first aid kits and lighting for government agencies. Quoted in one business day.",
     intro:
       "Nugrowth Global supplies safety gear and personal protective equipment to federal, state and local buyers: disposable and cut-resistant gloves, safety glasses and goggles, hearing protection, N95 respirators, first aid kits and portable lighting. Tell us the task, the sizes and the quantity, and we quote items with the ratings your requirement names.",
     items: [
@@ -83,9 +83,9 @@ export const categories: SupplyCategory[] = [
     naics: ["424350"],
     psc: ["8415"],
     nigp: ["200-00"],
-    title: "Workwear and Uniforms for Government Buyers | Nugrowth Global LLC",
+    title: "Workwear and Uniforms for Government | Nugrowth Global",
     metaDescription:
-      "Work and duty uniforms, high-visibility apparel, coveralls and protective outerwear for public works, facilities and field crews. Quoted within one business day by Nugrowth Global LLC, a Virginia small business.",
+      "Work and duty uniforms, ANSI hi-vis vests, FR coveralls and rain gear for public works and facilities crews. Quoted in one business day.",
     intro:
       "Nugrowth Global supplies workwear and uniforms to public works, facilities and field crews: work and duty uniforms, high-visibility apparel rated to ANSI/ISEA 107, coveralls and protective outerwear. Send the size run and any color or decoration standard, and we quote matching garments.",
     items: [
@@ -107,9 +107,9 @@ export const categories: SupplyCategory[] = [
     naics: ["423850", "424130"],
     psc: ["8540"],
     nigp: ["485-00", "640-00"],
-    title: "Janitorial and Paper Supplies for Government Buyers | Nugrowth Global LLC",
+    title: "Janitorial and Paper Supplies for Government | Nugrowth Global",
     metaDescription:
-      "Can liners, paper towels, toilet tissue, cleaners, disinfectants and hand soap for schools, offices and public buildings. Quoted within one business day by Nugrowth Global LLC, a Virginia small business.",
+      "Can liners, paper towels, toilet tissue, EPA-registered disinfectants and hand soap for schools and public buildings. Quoted in one business day.",
     intro:
       "Nugrowth Global supplies janitorial and paper products to the facilities teams of schools, offices and public buildings: can liners, paper towels, toilet and facial tissue, cleaners and disinfectants, hand soap and cleaning tools. Send your dispenser types, sizes and monthly usage, and we quote products that fit them.",
     items: [

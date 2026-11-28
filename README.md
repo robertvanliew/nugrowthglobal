@@ -57,3 +57,9 @@ Supply categories and item tables: `src/data/supplies.ts`. FAQs and standards: `
 - The logo mark is redrawn as SVG from the client's logo PNG by `tools/brand.mjs` (writes `public/brand/*.svg`, `public/favicon.svg` and `tools/icon.html`). `public/og.png`, `logo.png`, `apple-touch-icon.png` and `favicon-32.png` are rendered from `tools/og.html` and `tools/icon.html` with headless Chrome.
 - Developer credit: "Site by Robert Van Liew" (robertvanliew.com) in the footer, and as `creator` in the WebSite schema.
 - Fonts (Newsreader, Geist, Geist Mono; SIL OFL) are self-hosted Latin subsets in `public/fonts/`.
+
+## Share images, item pages and search pings
+
+- `npm run og` regenerates one 1200x630 share image per page into `public/og/` from the site data (run it after adding or renaming pages). Each page uses its own image automatically; anything without one falls back to `public/og.png`.
+- Item buying guides live in `src/data/items.ts` and render at `/supplies/<category>/<item>`. Add an entry, run `npm run og`, and the page, sitemap entry, `llms.txt` line and category link appear on the next build. Keep every fact general product knowledge, never a claim about the company.
+- `npm run indexnow` tells Bing and other IndexNow engines to recrawl every URL in the live sitemap (Bing feeds ChatGPT search and Copilot). Run it after deploys that add or change pages. The key file is in `public/`.

@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "pdf": "astro build && node tools/build-pdf.mjs"
+    "pdf": "astro build && node tools/build-pdf.mjs",
+    "og": "node tools/build-og.mjs",
+    "indexnow": "node tools/indexnow.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

@@ -9,6 +9,7 @@ import { company } from "../config/company";
 import { siteUrl, naicsLabel, pscLabel, nigpLabel, pscCodes, nigpCodes } from "../lib/facts";
 import FaqList from "./FaqList.astro";
 import { faqs, standards, faqSchema } from "../data/faq";
+import { itemsByCategory } from "../data/items";
 
 interface Props { category: SupplyCategory }
 const { category } = Astro.props;
@@ -33,6 +34,7 @@ const schema = [{
 }];
 const catFaqs = faqs[category.slug] ?? [];
 const catStandards = standards[category.slug] ?? [];
+const catItems = itemsByCategory(category.slug);
 if (catFaqs.length) schema.push(faqSchema(catFaqs) as any);
 ---
 <Base title={category.title} description={category.metaDescription} breadcrumbs={breadcrumbs} schema={schema}>
@@ -57,6 +59,22 @@ if (catFaqs.length) schema.push(faqSchema(catFaqs) as any);
       {category.note && <p class="cat-note">{category.note}</p>}
     </div>
   </section>
+
+  {catItems.length > 0 && (
+    <section class="section" aria-labelledby="guides-title">
+      <div class="wrap grid-12 std-grid">
+        <div class="std-side">
+          <h2 id="guides-title" class="h3">Item buying guides</h2>
+          <p class="muted">Specs, standards and what to put in your request, item by item.</p>
+        </div>
+        <ul class="guide-list">
+          {catItems.map((it) => (
+            <li><a href={`/supplies/${it.category}/${it.slug}`}><span class="guide-name">{it.name}</span><span class="guide-unit muted">{it.unit}</span><Icon name="arrow-right" size={18} /></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   {catStandards.length > 0 && (
     <section class="section" aria-labelledby="std-title">
@@ -100,6 +118,14 @@ if (catFaqs.length) schema.push(faqSchema(catFaqs) as any);
   .std-list div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); align-items: baseline; }
   @media (max-width: 63.99rem) { .std-side, .std-list { grid-column: 1 / -1; } }
   @media (max-width: 34rem) { .std-list div { grid-template-columns: 1fr; gap: 0.25rem; } }
+  .guide-list { grid-column: 5 / span 8; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--navy); }
+  .guide-list a { display: grid; grid-template-columns: 1fr auto 1.25rem; gap: 1.5rem; align-items: center; min-height: 3.75rem; border-bottom: 1px solid var(--line); text-decoration: none; transition: color 160ms var(--ease-out); }
+  .guide-name { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -0.01em; color: var(--navy); }
+  .guide-unit { font-size: 0.875rem; }
+  .guide-list a :global(svg) { color: var(--navy); transition: transform 200ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .guide-list a:hover :global(svg) { transform: translateX(3px); } }
+  @media (max-width: 63.99rem) { .guide-list { grid-column: 1 / -1; } }
+  @media (max-width: 34rem) { .guide-unit { display: none; } }
   .cat-facts { border-top: 1px solid var(--ink); }
   .cat-facts div { padding-block: 0.875rem; border-bottom: 1px solid var(--line); display: grid; gap: 0.25rem; }
   .cat-facts dd { font-size: 0.9375rem; }
