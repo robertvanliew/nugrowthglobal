@@ -63,11 +63,16 @@ export function statusLines(): string[] {
   const lines: string[] = [];
   if (r.swamCertified && r.microCertified) lines.push("Virginia SWaM-certified micro business");
   else if (r.swamCertified) lines.push("Virginia SWaM-certified small business");
+  else if (r.minorityOwned) lines.push("Minority-owned Virginia small business");
   if (r.samActive) lines.push("Active registration in SAM.gov");
   if (r.evaRegistered) lines.push("Registered vendor in eVA");
   if (r.veteranOwned) lines.push("Veteran-owned small business");
   return lines;
 }
+
+export const paymentLine = [company.acceptsPurchaseCards && "Government purchase cards", company.acceptsACH && "ACH"]
+  .filter(Boolean)
+  .join(" and ");
 
 /** Rows of the Vendor Data Block. Every row is flag- or value-driven. */
 export function vendorRows(): DataRow[] {
@@ -75,16 +80,20 @@ export function vendorRows(): DataRow[] {
   const rows: DataRow[] = [{ label: "Legal name", value: company.legalName, plain: true }];
   if (id.uei.show && has(id.uei.value)) rows.push({ label: "UEI", value: id.uei.value, copy: true });
   if (id.cage.show && has(id.cage.value)) rows.push({ label: "CAGE", value: id.cage.value, copy: true });
+  if (has(company.vaSccId)) rows.push({ label: "VA SCC ID", value: company.vaSccId, copy: true });
   if (id.eva.show && has(id.eva.value)) rows.push({ label: "eVA vendor ID", value: id.eva.value, copy: true });
   rows.push({ label: "Primary NAICS", value: primaryNaics.code, note: primaryNaics.label, copy: true });
-  if (otherNaics.length) rows.push({ label: "Also", value: otherNaics.map((n) => n.code).join(" · ") });
+  if (otherNaics.length) rows.push({ label: "Also NAICS", value: otherNaics.map((n) => n.code).join(" · ") });
+  if (pscCodes.length) rows.push({ label: "PSC", value: pscCodes.map((n) => n.code).join(" · ") });
+  if (nigpCodes.length) rows.push({ label: "NIGP", value: nigpCodes.map((n) => n.code).join(" · ") });
   for (const s of statusLines()) rows.push({ label: "Status", value: s, plain: true });
-  if (company.acceptsPurchaseCards) rows.push({ label: "Payment", value: "Government purchase cards accepted", plain: true });
+  if (paymentLine) rows.push({ label: "Payment", value: `${paymentLine} accepted`, plain: true });
+  rows.push({ label: "EIN and W-9", value: "Provided on request", plain: true });
   if (has(locationLine)) rows.push({ label: "Location", value: locationLine, plain: true });
   rows.push({ label: "Formed", value: String(company.formedYear) });
   return rows;
 }
 
-/** Clean URL path for a page: "/supplies/safety-ppe.html" -> "/supplies/safety-ppe", "/index.html" -> "/" */
+/** Clean URL path for a page: "/services/custodial-services.html" -> "/services/custodial-services", "/index.html" -> "/" */
 export const cleanPath = (pathname: string) =>
   pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";

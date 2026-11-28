@@ -10,12 +10,12 @@ const breadcrumbs = [{ name: "Request a quote", href: "/request-a-quote" }];
 ---
 <Base
   title="Request a Quote | Nugrowth Global LLC"
-  description="Send a supplies or janitorial requirement to Nugrowth Global LLC. Written quote within one business day. Attach your RFQ as a PDF."
+  description="Send a courier, delivery or custodial requirement to Nugrowth Global LLC. Written quote within one business day. Attach your RFQ as a PDF."
   breadcrumbs={breadcrumbs}
 >
   <PageHeader
     title="Request a quote"
-    lede="Tell us what you need and where. You get a written, itemized quote within one business day."
+    lede="Send the scope, route schedule, statement of work or square footage. You get a written quote within one business day."
     breadcrumbs={breadcrumbs}
   />
 
@@ -81,19 +81,19 @@ const breadcrumbs = [{ name: "Request a quote", href: "/request-a-quote" }];
 
             <div class="field" data-field="needs">
               <label for="f-needs">What is needed</label>
-              <p class="hint" id="h-needs">Items with sizes, specs or part numbers, and quantities if you have them.</p>
+              <p class="hint" id="h-needs">The route and stops, the schedule, or the custodial tasks and how often.</p>
               <textarea id="f-needs" name="needs" rows="6" required maxlength="5000" aria-describedby="h-needs e-needs"></textarea>
               <p class="field-error" id="e-needs" data-error></p>
             </div>
 
             <div class="fields two">
               <div class="field" data-field="quantity">
-                <label for="f-qty">Quantity <span class="opt">optional</span></label>
+                <label for="f-qty">Volume, route schedule or square footage <span class="opt">optional</span></label>
                 <input id="f-qty" name="quantity" type="text" maxlength="200" aria-describedby="e-quantity" />
                 <p class="field-error" id="e-quantity" data-error></p>
               </div>
               <div class="field" data-field="location">
-                <label for="f-loc">Delivery location</label>
+                <label for="f-loc">Service location</label>
                 <input id="f-loc" name="location" type="text" autocomplete="address-level2" required maxlength="200" aria-describedby="h-loc e-location" />
                 <p class="hint hint-after" id="h-loc">City and state is enough to quote.</p>
                 <p class="field-error" id="e-location" data-error></p>

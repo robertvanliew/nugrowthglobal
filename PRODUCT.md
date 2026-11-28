@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Source of truth: `NUGROWTH_BUILD_BRIEF.md` (v2). v1 is kept as `NUGROWTH_BUILD_BRIEF_v1.md` for history only.
+Source of truth: `NUGROWTH_BUILD_BRIEF.md` (v2) as amended by `NUGROWTH_UPDATE_v3.md` (service-contractor pivot, November 27, 2026). v1 is history only.
 
 ## Platform
 
@@ -25,17 +25,13 @@ Their fears: a vendor that wins and fails to deliver; vague "we do everything" m
 
 ## Product Purpose
 
-Nugrowth Global LLC is a new Virginia small business (formed 2026) that resells maintenance and facility supplies to government buyers in four categories: hardware and fasteners; safety gear and PPE; workwear and uniforms; janitorial and paper supplies.
+Nugrowth Global LLC is a minority-owned Virginia small business (formed November 2026, Glen Allen) providing courier logistics and facility support services to federal, state, local and healthcare agencies: scheduled courier and medical supply logistics (NAICS 492110), local messenger and same-day delivery (492210), and commercial and government custodial services (561720).
 
-One sentence a buyer can repeat: "They supply what keeps a public building maintained, stocked and safe."
-
-Success: in under a minute a buyer knows (1) this is a real, registered business, (2) it sells exactly what they need, (3) how to get a quote today.
-
-Parked, never shown on the site: janitorial services, medical equipment, courier and patient transportation, IT and cybersecurity, security services.
+Success: in under a minute a buyer knows (1) this is a real, registered business, (2) it provides exactly the service they need, (3) how to get a quote today.
 
 ## Positioning
 
-Maintenance and facility supplies for government buyers. Virginia small business. One lane, done properly; authorized-distributor sourcing with documentation; one accountable contact and written quotes within one business day.
+Reliable courier logistics and facility support services for public agencies and healthcare systems. Two service lines, run directly; documented work on every run and shift; one accountable contact.
 
 ## Operating Context
 
@@ -44,7 +40,7 @@ Buyers arrive from procurement databases, scan for identifiers and codes, copy U
 ## Capabilities and Constraints
 
 - All company facts live in `src/config/company.ts`. Empty values and false flags hide their rows everywhere; nothing renders a placeholder, "pending" or a guess.
-- PSC and NIGP codes are unverified and render nowhere until `codesVerified` is true.
+- PSC and NIGP codes come from Keith's registrations (`codesVerified: true`).
 - The only domain and email shown are on nugrowthglobal.com.
 - Open facts from Keith: contact email, phone, contact name, city, original logo vector (optional), final primary NAICS, verified PSC/NIGP, UEI, CAGE, eVA vendor ID, certifications, founder details, veteran status, card processor, product photos.
 - No home street address anywhere; city and state only.

@@ -5,52 +5,52 @@ import VendorDataBlock from "../components/VendorDataBlock.astro";
 import QuoteBand from "../components/QuoteBand.astro";
 import { company } from "../config/company";
 import { primaryNaics, capabilityHref, email } from "../lib/facts";
-import { categories } from "../data/supplies";
+import { services } from "../data/services";
 
 const steps = [
   {
-    title: "Send the requirement",
-    body: `Use the quote form${email ? " or email us" : ""}. Attach the RFQ, a spec sheet or a plain list of items and quantities.`,
+    title: "Send the scope or solicitation",
+    body: `Submit your RFQ, route schedule, statement of work or site square footage through the quote form${email ? " or by email" : ""}.`,
   },
   {
     title: "Receive a written quote within one business day",
-    body: "Itemized pricing, lead time and the documentation you asked for, in writing.",
+    body: "Per-route, per-mile or monthly fixed pricing in writing, with the capability statement and registration details.",
   },
   {
-    title: "Delivery tracked to your dock",
-    body: "The same contact confirms the order, sends tracking and checks receipt with you.",
+    title: "Tracked work, accountable oversight",
+    body: "One point of contact from kickoff through daily route logs, proof-of-delivery confirmations and quality inspections.",
   },
 ];
 const reasons = [
   {
-    title: "One lane, done properly",
-    body: "Maintenance and facility supplies. You know what you are buying and who answers for it.",
+    title: "Two service lines, run directly",
+    body: "Courier and delivery logistics, and custodial support. You know exactly what you are buying and who answers for it.",
   },
   {
-    title: "Sourced from authorized distributors, with paperwork",
-    body: "Manufacturer, part number and spec documentation come with the quote when you ask for them.",
+    title: "Documented on every run and every shift",
+    body: "Route logs, proof-of-delivery confirmations and quality-assurance checklists, available to the contracting office.",
   },
   {
-    title: "One accountable contact from quote to delivery",
-    body: "The person who quotes your order follows it through to delivery and answers every question about it.",
+    title: "One accountable contact from kickoff to daily operations",
+    body: "The owner oversees each contract directly and answers for the schedule, the crew and the result.",
   },
 ];
 ---
 <Base
-  title="Nugrowth Global LLC | Maintenance and Facility Supplies for Government | Virginia Small Business"
-  description="Hardware, PPE, workwear and janitorial supplies for federal, state and local government buyers. Virginia small business. Written quotes in one business day."
+  title="Nugrowth Global LLC | Courier and Custodial Services | Virginia"
+  description="Scheduled courier, same-day messenger delivery and custodial services for public agencies in Richmond and across Virginia. Minority-owned small business."
 >
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="sheet-head">
-        <p><span class="nw">Virginia small business&nbsp;<span aria-hidden="true">·</span></span> <span class="nw">Government supplier</span></p>
+        <p><span class="nw">Minority-owned Virginia small business&nbsp;<span aria-hidden="true">·</span></span> <span class="nw">Government service contractor</span></p>
         <p class="sheet-head-r"><span class="sheet-head-name">{company.legalName} <span aria-hidden="true">·</span> </span>Formed {company.formedYear}</p>
       </div>
       <div class="grid-12 hero-grid">
         <div class="hero-main" data-enter>
-          <h1 id="hero-title" class="display hero-title">Maintenance and facility supplies for the people who keep public buildings running</h1>
-          <p class="lede hero-sub">{company.legalName} supplies hardware, safety gear, workwear and janitorial products to federal, state and local buyers.</p>
+          <h1 id="hero-title" class="display hero-title">Reliable courier logistics and facility support services for public agencies and healthcare systems</h1>
+          <p class="lede hero-sub">{company.legalName} delivers scheduled route courier, pharmacy, clinic supply and administrative transport, and commercial custodial services for federal, state and local buyers across Virginia and the Mid-Atlantic.</p>
           <div class="hero-actions">
             <a href="/request-a-quote" class="btn btn-primary btn-lg">Request a quote <Icon name="arrow-right" /></a>
             {capabilityHref && (
@@ -64,20 +64,20 @@ const reasons = [
         <div class="hero-glance" data-enter>
           <dl class="glance">
             <div class="glance-row">
-              <dt>Supplies</dt>
-              <dd>Hardware and fasteners, safety gear and PPE, workwear and uniforms, janitorial and paper</dd>
+              <dt>Services</dt>
+              <dd>Scheduled courier and medical supply logistics, local messenger delivery, custodial support</dd>
             </div>
             <div class="glance-row">
               <dt>Buyers</dt>
-              <dd>Federal, state and local government</dd>
+              <dd>Federal, Commonwealth of Virginia (eVA), municipal and healthcare agencies</dd>
             </div>
             <div class="glance-row">
-              <dt>Delivery</dt>
-              <dd>Virginia and the United States</dd>
+              <dt>Service area</dt>
+              <dd>Greater Richmond, Central Virginia, statewide and regional contracts</dd>
             </div>
             <div class="glance-row">
               <dt>Quote</dt>
-              <dd>Written, within one business day</dd>
+              <dd>Written quote or capability response within one business day</dd>
             </div>
             <div class="glance-row">
               <dt>Primary NAICS</dt>
@@ -90,21 +90,19 @@ const reasons = [
     </div>
   </section>
 
-  <!-- Four categories -->
+  <!-- Three service pillars -->
   <section class="cats" aria-labelledby="cats-title">
     <div class="wrap">
-      <h2 id="cats-title" class="sr-only">Supply categories</h2>
+      <h2 id="cats-title" class="sr-only">Services</h2>
       <div class="cats-grid">
-        {categories.map((c) => (
+        {services.map((c) => (
           <article class="cat">
-            <div class="cat-top">
-              <h3 class="cat-title"><a href={`/supplies/${c.slug}`}>{c.name}</a></h3>
-              <p class="cat-codes mono" aria-label={`NAICS ${c.naics.join(", ")}`}>{c.naics.join(" · ")}</p>
-            </div>
+            <p class="cat-codes mono" aria-label={`NAICS ${c.naics.join(", ")}, NIGP ${c.nigp.join(", ")}, PSC ${c.psc.join(", ")}`}>NAICS {c.naics.join(" · ")} <span aria-hidden="true">·</span> NIGP {c.nigp.join(" · ")} <span aria-hidden="true">·</span> PSC {c.psc.join(" · ")}</p>
+            <h3 class="cat-title"><a href={`/services/${c.slug}`}>{c.name}</a></h3>
             <ul class="cat-list">
-              {c.examples.map((e) => <li>{e}</li>)}
+              {c.bullets.map((e) => <li>{e}</li>)}
             </ul>
-            <a href={`/supplies/${c.slug}`} class="arrow-link" aria-hidden="true" tabindex="-1">See {c.name.charAt(0).toLowerCase() + c.name.slice(1)} <Icon name="arrow-right" size={18} /></a>
+            <a href={`/services/${c.slug}`} class="arrow-link" aria-hidden="true" tabindex="-1">See the service <Icon name="arrow-right" size={18} /></a>
           </article>
         ))}
       </div>
@@ -116,7 +114,7 @@ const reasons = [
     <div class="wrap grid-12 ink-grid">
       <div class="ink-copy">
         <h2 id="verify-title" class="h2">Everything you need to verify us</h2>
-        <p class="ink-lede">Identifiers and codes as text you can copy straight into SAM.gov, eVA or your purchase order. Registration numbers appear here as soon as they are issued.</p>
+        <p class="ink-lede">Identifiers and codes as text you can copy straight into SAM.gov, eVA or your purchase order. UEI and CAGE appear here as soon as SAM.gov validation completes.</p>
         <a href="/government-buyers" class="arrow-link ink-link">Government buyers page <Icon name="arrow-right" size={18} /></a>
       </div>
       <div class="ink-block">
@@ -203,20 +201,21 @@ const reasons = [
 
   /* Four categories: a 2x2 grid drawn with hairlines, no boxes */
   .cats { border-top: 1px solid var(--line); }
-  .cats-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .cats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cat {
     display: flex;
     flex-direction: column;
     padding-block: clamp(2.5rem, 5vw, 4.5rem);
     position: relative;
   }
-  .cat:nth-child(odd) { padding-right: clamp(2rem, 5vw, 5rem); border-right: 1px solid var(--line); }
-  .cat:nth-child(even) { padding-left: clamp(2rem, 5vw, 5rem); }
-  .cat:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
-  .cat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .cat { padding-inline: clamp(1.5rem, 3vw, 2.75rem); }
+  .cat:first-child { padding-left: 0; }
+  .cat:last-child { padding-right: 0; }
+  .cat:not(:last-child) { border-right: 1px solid var(--line); }
+  .cat-codes { margin-bottom: 1rem; }
   .cat-title {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1.05;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.12;
     letter-spacing: -0.022em;
     font-weight: 400;
     font-variation-settings: "opsz" 60;
@@ -227,7 +226,7 @@ const reasons = [
   .cat-title a::after { content: ""; position: absolute; inset: 0; }
   .cat-codes { font-size: 0.8125rem; color: var(--muted); }
   .cat-list { list-style: none; margin: 1.5rem 0 1.5rem; padding: 0; border-top: 1px solid var(--line); flex: 1; }
-  .cat-list li { display: flex; align-items: center; min-height: 3rem; border-bottom: 1px solid var(--line); font-size: 1rem; }
+  .cat-list li { display: flex; align-items: center; min-height: 3rem; padding-block: 0.625rem; border-bottom: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.45; }
   .cat > .arrow-link { align-self: flex-start; pointer-events: none; }
   @media (hover: hover) and (pointer: fine) {
     .cat:hover .cat-title { color: var(--navy-deep); }
@@ -295,6 +294,9 @@ const reasons = [
   }
 
   @media (max-width: 63.99rem) {
+    .cats-grid { grid-template-columns: 1fr; }
+    .cat { padding-inline: 0; }
+    .cat:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line); }
     .hero-main, .hero-glance { grid-column: 1 / -1; }
     .hero-glance { max-width: 36rem; }
     .ink-copy, .ink-block { grid-column: 1 / -1; }
@@ -302,9 +304,8 @@ const reasons = [
   }
   @media (max-width: 47.99rem) {
     .cats-grid { grid-template-columns: 1fr; }
-    .cat:nth-child(odd) { padding-right: 0; border-right: 0; }
-    .cat:nth-child(even) { padding-left: 0; }
-    .cat:not(:last-child) { border-bottom: 1px solid var(--line); }
+    .cat { padding-inline: 0; }
+    .cat:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line); }
     .steps { grid-template-columns: 1fr; row-gap: 2.75rem; }
     .sheet-head { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
     .sheet-head-name { display: none; }

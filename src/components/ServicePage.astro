@@ -1,0 +1,147 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "./PageHeader.astro";
+import QuoteBand from "./QuoteBand.astro";
+import FaqList from "./FaqList.astro";
+import Icon from "./Icon.astro";
+import { services, type ServicePillar } from "../data/services";
+import { faqs, faqSchema } from "../data/faq";
+import { company } from "../config/company";
+import { siteUrl, naicsLabel, pscLabel, nigpLabel, capabilityHref } from "../lib/facts";
+
+interface Props { service: ServicePillar }
+const { service } = Astro.props;
+const others = services.filter((s) => s.slug !== service.slug);
+const url = `/services/${service.slug}`;
+const breadcrumbs = [
+  { name: "Services", href: "/services" },
+  { name: service.short, href: url },
+];
+const pageFaqs = faqs[service.slug] ?? [];
+const schema: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    serviceType: service.short,
+    description: service.intro,
+    provider: { "@id": `${siteUrl}/#organization` },
+    areaServed: [{ "@type": "State", name: "Virginia" }, { "@type": "City", name: "Richmond" }, { "@type": "AdministrativeArea", name: "Henrico County" }],
+    ...(siteUrl ? { url: `${siteUrl}${url}` } : {}),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: service.name,
+      itemListElement: service.scope.map((r) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: r.service, description: r.covers } })),
+    },
+  },
+];
+if (pageFaqs.length) schema.push(faqSchema(pageFaqs));
+---
+<Base title={service.title} description={service.metaDescription} breadcrumbs={breadcrumbs} schema={schema}>
+  <PageHeader title={service.name} lede={service.intro} breadcrumbs={breadcrumbs}>
+    <a href={`/request-a-quote?category=${service.slug}`} class="btn btn-primary head-cta">Request a quote <Icon name="arrow-right" /></a>
+    <dl slot="aside" class="facts">
+      <div><dt class="label">NAICS</dt><dd>{service.naics.map((c) => <span class="code-line"><span class="mono">{c}</span> <span class="muted">{naicsLabel(c)}</span></span>)}</dd></div>
+      {company.codesVerified && service.psc.length > 0 && (
+        <div><dt class="label">PSC</dt><dd>{service.psc.map((c) => <span class="code-line"><span class="mono">{c}</span> <span class="muted">{pscLabel(c)}</span></span>)}</dd></div>
+      )}
+      {company.codesVerified && service.nigp.length > 0 && (
+        <div><dt class="label">NIGP</dt><dd>{service.nigp.map((c) => <span class="code-line"><span class="mono">{c}</span> <span class="muted">{nigpLabel(c)}</span></span>)}</dd></div>
+      )}
+      <div><dt class="label">Pricing</dt><dd>{service.pricing}</dd></div>
+    </dl>
+  </PageHeader>
+
+  <section class="section" aria-labelledby="scope-title">
+    <div class="wrap">
+      <div class="items-head">
+        <h2 id="scope-title" class="h3">Scope of service</h2>
+        <p class="muted">Quoted to your schedule, sites and statement of work.</p>
+      </div>
+      <div class="table-scroll" role="region" aria-label="Scope of service" tabindex="0">
+        <table class="data-table scope-table">
+          <caption class="sr-only">{service.name}: scope of service</caption>
+          <thead><tr><th scope="col">Service</th><th scope="col">What it covers</th><th scope="col">Terms</th></tr></thead>
+          <tbody>
+            {service.scope.map((r) => (
+              <tr><th scope="row">{r.service}</th><td>{r.covers}</td><td class="muted">{r.terms}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="request-title">
+    <div class="wrap grid-12 std-grid">
+      <div class="std-side">
+        <h2 id="request-title" class="h3">What to send</h2>
+        <p class="muted">The more of this the request includes, the faster the written quote.</p>
+      </div>
+      <div class="std-list">
+        <ol class="rfq-list">
+          {(service.slug === "custodial-services"
+            ? ["Building type and address of each site", "Square footage and number of floors and restrooms", "Tasks and how often you need them", "Service hours and any security requirements", "Solicitation number or statement of work, if you have one"]
+            : ["Pickup and delivery addresses", "Schedule, time windows and frequency", "What is being moved and any handling needs", "Proof-of-delivery or logging requirements", "Solicitation number or statement of work, if you have one"]
+          ).map((r, i) => <li><span class="mono rfq-n" aria-hidden="true">{i + 1}</span>{r}</li>)}
+        </ol>
+        <div class="send-actions">
+          <a href={`/request-a-quote?category=${service.slug}`} class="btn btn-primary">Request a quote <Icon name="arrow-right" /></a>
+          {capabilityHref && <a href={capabilityHref} class="arrow-link" download>Capability statement (PDF) <Icon name="download" size={18} /></a>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {pageFaqs.length > 0 && <FaqList items={pageFaqs} title={`${service.short}: common questions`} />}
+
+  <section class="section other-cats" aria-labelledby="other-title">
+    <div class="wrap">
+      <h2 id="other-title" class="label">Other services</h2>
+      <ul class="other-list">
+        {others.map((s) => (
+          <li><a href={`/services/${s.slug}`}><span>{s.short}</span><span class="mono muted">{s.naics.join(" · ")}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <QuoteBand title="Send the scope. Get a written quote." body="A route schedule, a statement of work, a square footage or a solicitation number is enough to start. The quote comes back in writing within one business day." />
+</Base>
+
+<style>
+  .head-cta { margin-top: 2rem; }
+  .facts { border-top: 1px solid var(--navy); }
+  .facts div { padding-block: 0.875rem; border-bottom: 1px solid var(--line); display: grid; gap: 0.25rem; }
+  .facts dd { font-size: 0.9375rem; }
+  .code-line { display: block; }
+  .code-line + .code-line { margin-top: 0.25rem; }
+  .items-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; margin-bottom: 2rem; }
+  .items-head h2 { color: var(--navy); }
+  .scope-table tbody th { width: 26%; }
+  .scope-table td:last-child { width: 20%; }
+  .std-grid { row-gap: 1.5rem; }
+  .std-side { grid-column: 1 / span 4; display: grid; gap: 0.75rem; align-content: start; }
+  .std-side h2 { color: var(--navy); }
+  .std-side p { max-width: 34ch; font-size: 0.9375rem; }
+  .std-list { grid-column: 5 / span 8; }
+  .rfq-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--navy); }
+  .rfq-list li { display: grid; grid-template-columns: 2rem 1fr; padding-block: 0.875rem; border-bottom: 1px solid var(--line); }
+  .rfq-n { color: var(--gold-ink); font-size: 0.875rem; padding-top: 0.125rem; }
+  .send-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 1.75rem; }
+  .other-cats { padding-block: clamp(3rem, 6vw, 5rem); }
+  .other-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 2.5rem; }
+  .other-list li { border-top: 1px solid var(--navy); }
+  .other-list a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4rem; text-decoration: none; font-family: var(--font-display); font-size: 1.375rem; letter-spacing: -0.012em; color: var(--navy); transition: color 160ms var(--ease-out); }
+  .other-list a .mono { font-family: var(--font-mono); font-size: 0.8125rem; }
+  .other-list a:hover { color: var(--navy-deep); }
+  @media (max-width: 63.99rem) { .std-side, .std-list { grid-column: 1 / -1; } }
+  @media (max-width: 47.99rem) {
+    .other-list { grid-template-columns: 1fr; }
+    .scope-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .scope-table, .scope-table tbody, .scope-table tr, .scope-table th, .scope-table td { display: block; width: 100% !important; }
+    .scope-table tr { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+    .scope-table tbody th, .scope-table td { border: 0; padding: 0; }
+    .scope-table td { margin-top: 0.25rem; font-size: 0.9375rem; }
+  }
+</style>

@@ -28,7 +28,7 @@ const ogSlug = path === "/" ? "home" : path.slice(1).split("/").join("-");
 const ogFile = `/og/${ogSlug}.png`;
 const ogImage = abs(fs.existsSync(`public${ogFile}`) ? ogFile : "/og.png");
 const ogFirst = title.split(" | ")[0];
-const ogAlt = ogFirst === company.legalName ? `${company.legalName}: maintenance and facility supplies for government buyers` : `${ogFirst}, ${company.legalName}`;
+const ogAlt = ogFirst === company.legalName ? `${company.legalName}: courier logistics and custodial services for public agencies` : `${ogFirst}, ${company.legalName}`;
 
 const id = company.identifiers;
 const identifiers = [
@@ -44,7 +44,7 @@ const organization: Record<string, unknown> = {
   name: company.legalName,
   legalName: company.legalName,
   alternateName: company.shortName,
-  description: "Maintenance and facility supplies for government buyers. Virginia small business.",
+  description: "Courier logistics and facility support services for public agencies. Minority-owned Virginia small business.",
   foundingDate: String(company.formedYear),
   naics: company.naics.map((n) => n.code).join(", "),
   areaServed: [
@@ -60,18 +60,18 @@ const organization: Record<string, unknown> = {
 };
 organization.logo = { "@type": "ImageObject", url: abs("/logo.png"), width: 512, height: 512 };
 organization.image = abs("/og.png");
-organization.slogan = "Maintenance and facility supplies for government buyers";
+organization.slogan = "Reliable courier logistics and facility support services for public agencies";
 organization.knowsAbout = [
-  "Government procurement",
-  "Industrial supplies",
-  "Personal protective equipment",
-  "Work gloves",
-  "Hand and power tools",
-  "Fasteners and hardware",
-  "Workwear and uniforms",
-  "High-visibility apparel",
-  "Janitorial supplies",
-  "Paper products",
+  "Government contracting",
+  "Courier services",
+  "Scheduled route courier",
+  "Medical supply logistics",
+  "Same-day messenger delivery",
+  "Document delivery",
+  "Janitorial services",
+  "Custodial services",
+  "Day porter services",
+  "Floor care",
 ];
 if (siteUrl) organization.url = `${siteUrl}/`;
 if (email) organization.email = email;

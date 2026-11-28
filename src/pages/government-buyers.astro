@@ -7,17 +7,17 @@ import QuoteBand from "../components/QuoteBand.astro";
 import FaqList from "../components/FaqList.astro";
 import Icon from "../components/Icon.astro";
 import { company } from "../config/company";
-import { has, statusLines, capabilityHref, email, phone, telHref, contactName, pscCodes, nigpCodes } from "../lib/facts";
-import { categories } from "../data/supplies";
+import { has, statusLines, capabilityHref, email, phone, telHref, contactName, pscCodes, nigpCodes, paymentLine } from "../lib/facts";
+import { services } from "../data/services";
 import { faqs, faqSchema } from "../data/faq";
 
 const pageFaqs = faqs["government-buyers"];
 const breadcrumbs = [{ name: "Government buyers", href: "/government-buyers" }];
 
 /** What is sold under each code, derived from the category data */
-const usesFor = (pick: (c: (typeof categories)[number]) => string[]) => {
+const usesFor = (pick: (c: (typeof services)[number]) => string[]) => {
   const out: Record<string, string> = {};
-  for (const c of categories) for (const code of pick(c)) out[code] = out[code] ? `${out[code]}; ${c.name}` : c.name;
+  for (const c of services) for (const code of pick(c)) out[code] = out[code] ? `${out[code]}; ${c.short}` : c.short;
   return out;
 };
 const naicsUses = usesFor((c) => c.naics);
@@ -26,22 +26,26 @@ const nigpUses = usesFor((c) => c.nigp);
 const statuses = statusLines();
 ---
 <Base
-  title="Vendor Data: UEI, CAGE and NAICS | Nugrowth Global LLC"
-  description="UEI, CAGE, NAICS codes, certifications and contact details for Nugrowth Global LLC, a Virginia small business supplying government buyers."
+  title="Vendor Data and Capability Statement | Nugrowth Global"
+  description="NAICS, PSC and NIGP codes, VA SCC ID, payment terms, contact and the capability statement PDF for Nugrowth Global LLC, a minority-owned Virginia small business."
   breadcrumbs={breadcrumbs}
   schema={[faqSchema(pageFaqs)]}
 >
   <PageHeader
     title="Vendor data for government buyers"
-    lede={`${company.legalName} is a Virginia small business supplying maintenance and facility products to federal, state and local government. Everything on this page is text you can copy.`}
+    lede={`${company.legalName} is a minority-owned Virginia small business providing courier logistics and custodial services to federal, state and local government. Everything on this page is text you can copy.`}
     breadcrumbs={breadcrumbs}
-  />
+  >
+    {capabilityHref && (
+      <a href={capabilityHref} class="btn btn-primary head-cta" download>Download capability statement (PDF) <Icon name="download" size={18} /></a>
+    )}
+  </PageHeader>
 
   <section class="section" aria-labelledby="vdb-title">
     <div class="wrap grid-12 gb-grid">
       <div class="gb-side">
         <h2 id="vdb-title" class="h3">Vendor data block</h2>
-        <p class="muted gb-note">UEI, CAGE and eVA vendor ID appear here as soon as each registration is issued.</p>
+        <p class="muted gb-note">UEI and CAGE appear here as soon as SAM.gov validation completes, and the SWaM certificate once it is issued. EIN and W-9 on request.</p>
         {capabilityHref && (
           <a href={capabilityHref} class="arrow-link" download>Download capability statement (PDF) <Icon name="download" size={18} /></a>
         )}
@@ -103,10 +107,10 @@ const statuses = statusLines();
       <div class="gb-main">
         <ul class="plain-list">
           <li><strong>Purchase-card buys.</strong> <span class="muted">Quotes for purchase-card buys are returned the same or next business day.</span></li>
-          {company.acceptsPurchaseCards && (
-            <li><strong>Payment.</strong> <span class="muted">Government purchase cards accepted.</span></li>
+          {paymentLine && (
+            <li><strong>Payment.</strong> <span class="muted">{paymentLine} accepted.</span></li>
           )}
-          <li><strong>Written quotes.</strong> <span class="muted">Every quote is itemized, in writing, with lead time.</span></li>
+          <li><strong>Written quotes.</strong> <span class="muted">Every quote is in writing, priced per route, per mile or as a monthly fixed rate.</span></li>
         </ul>
       </div>
     </div>
@@ -134,6 +138,7 @@ const statuses = statusLines();
 </Base>
 
 <style>
+  .head-cta { margin-top: 2rem; }
   .gb-grid { row-gap: 1.5rem; }
   .gb-side { grid-column: 1 / span 4; display: grid; gap: 1rem; align-content: start; justify-items: start; }
   .gb-main { grid-column: 5 / span 8; }

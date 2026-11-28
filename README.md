@@ -32,7 +32,7 @@ Every fact lives in `src/config/company.ts`, and both the site and the capabilit
 | Profiles live | `profiles` (SAM.gov, SBA, eVA, Google Business Profile URLs become schema `sameAs` links) |
 | Search consoles | `verification.google`, `verification.bing` |
 
-Supply categories and item tables: `src/data/supplies.ts`. FAQs and standards: `src/data/faq.ts`.
+Services: `src/data/services.ts`. FAQs: `src/data/faq.ts`.
 
 ## Capability statement
 
@@ -61,5 +61,5 @@ Supply categories and item tables: `src/data/supplies.ts`. FAQs and standards: `
 ## Share images, item pages and search pings
 
 - `npm run og` regenerates one 1200x630 share image per page into `public/og/` from the site data (run it after adding or renaming pages). Each page uses its own image automatically; anything without one falls back to `public/og.png`.
-- Item buying guides live in `src/data/items.ts` and render at `/supplies/<category>/<item>`. Add an entry, run `npm run og`, and the page, sitemap entry, `llms.txt` line and category link appear on the next build. Keep every fact general product knowledge, never a claim about the company.
+- Service pages live in `src/data/services.ts` and render at `/services/<slug>`. Edit there, run `npm run og`, and the page, sitemap entry, `llms.txt` line and footer link update on the next build.
 - `npm run indexnow` tells Bing and other IndexNow engines to recrawl every URL in the live sitemap (Bing feeds ChatGPT search and Copilot). Run it after deploys that add or change pages. The key file is in `public/`.

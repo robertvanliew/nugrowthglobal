@@ -44,18 +44,18 @@
   ],
   "redirects": [
     {
+      "source": "/supplies",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/supplies/:path*",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
       "source": "/janitorial-services",
-      "destination": "/supplies/janitorial-paper",
-      "permanent": true
-    },
-    {
-      "source": "/supplies/hand-protection",
-      "destination": "/supplies/safety-ppe",
-      "permanent": true
-    },
-    {
-      "source": "/supplies/fasteners-hardware",
-      "destination": "/supplies/hardware-fasteners",
+      "destination": "/services/custodial-services",
       "permanent": true
     },
     {

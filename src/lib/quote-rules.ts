@@ -7,12 +7,11 @@
 export const MAX_FILE_BYTES = 4 * 1024 * 1024;
 export const MAX_FILE_LABEL = "4 MB";
 
-/** Quote categories: the four supply categories plus "other" */
+/** Quote categories: the three service lines plus "other" */
 export const QUOTE_CATEGORIES: { value: string; label: string }[] = [
-  { value: "hardware-fasteners", label: "Hardware and fasteners" },
-  { value: "safety-ppe", label: "Safety gear and PPE" },
-  { value: "workwear-uniforms", label: "Workwear and uniforms" },
-  { value: "janitorial-paper", label: "Janitorial and paper supplies" },
+  { value: "courier-logistics", label: "Scheduled courier and medical supply logistics" },
+  { value: "messenger-delivery", label: "Local messenger and same-day delivery" },
+  { value: "custodial-services", label: "Custodial services" },
   { value: "other", label: "Other" },
 ];
 export const categoryLabel = (v: string) => QUOTE_CATEGORIES.find((c) => c.value === v)?.label ?? "";
@@ -37,8 +36,8 @@ export const FIELD_LABELS: Record<keyof QuoteFields | "file", string> = {
   phone: "Phone",
   category: "Category",
   needs: "What is needed",
-  quantity: "Quantity",
-  location: "Delivery location",
+  quantity: "Volume, route schedule or square footage",
+  location: "Service location",
   neededBy: "Needed by",
   reference: "Solicitation or reference number",
   file: "RFQ document",
@@ -68,9 +67,9 @@ export function validateFields(f: QuoteFields): Errors {
   if (!f.email.trim()) e.email = "Enter your email address so we can send the quote.";
   else if (!EMAIL_RE.test(f.email.trim())) e.email = "Enter an email address in the format name@agency.gov.";
   if (f.phone.trim() && !/^[\d\s()+.\-x]{7,}$/i.test(f.phone.trim())) e.phone = "Enter a phone number using digits, spaces or dashes, or leave it blank.";
-  if (!QUOTE_CATEGORIES.some((c) => c.value === f.category)) e.category = "Choose the supply category, or Other.";
-  if (!f.needs.trim()) e.needs = "Describe what you need: items, specs, sizes or part numbers.";
-  if (!f.location.trim()) e.location = "Enter the delivery location (city and state is enough).";
+  if (!QUOTE_CATEGORIES.some((c) => c.value === f.category)) e.category = "Choose the service, or Other.";
+  if (!f.needs.trim()) e.needs = "Describe what you need: the route, schedule, scope of work or tasks.";
+  if (!f.location.trim()) e.location = "Enter the service location (city and state is enough).";
   if (f.neededBy.trim() && !/^\d{4}-\d{2}-\d{2}$/.test(f.neededBy.trim())) e.neededBy = "Enter the date as YYYY-MM-DD, or leave it blank.";
   for (const key of Object.keys(LIMITS) as (keyof QuoteFields)[]) {
     if (!e[key] && f[key].length > LIMITS[key]) {

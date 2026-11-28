@@ -2,15 +2,15 @@
 import VendorDataBlock from "./VendorDataBlock.astro";
 import { company } from "../config/company";
 import { capabilityHref, email, phone, telHref } from "../lib/facts";
-import { categories } from "../data/supplies";
+import { services } from "../data/services";
 
 const year = new Date().getFullYear();
 const cols = [
   {
-    title: "Supplies",
+    title: "Services",
     links: [
-      ...categories.map((c) => ({ href: `/supplies/${c.slug}`, label: c.name })),
-      { href: "/supplies", label: "All supplies" },
+      ...services.map((s) => ({ href: `/services/${s.slug}`, label: s.short })),
+      { href: "/services", label: "All services" },
     ],
   },
   {
@@ -28,7 +28,7 @@ const cols = [
     <div class="grid-12 footer-grid">
       <div class="footer-id">
         <p class="footer-name">{company.legalName}</p>
-        <p class="footer-pos">Maintenance and facility supplies for government buyers. Virginia small business.</p>
+        <p class="footer-pos">Courier logistics and facility support services for public agencies. Minority-owned Virginia small business.</p>
         {(email || phone) && (
           <ul class="footer-contact">
             {email && <li><a class="text-link" href={`mailto:${email}`}>{email}</a></li>}
@@ -39,6 +39,7 @@ const cols = [
       <div class="footer-vdb">
         <p class="label footer-h">Vendor data</p>
         <VendorDataBlock tone="compact" id="footer-vendor" />
+        <a class="text-link footer-cap" href="/government-buyers">All codes and vendor data</a>
         {capabilityHref && (
           <a class="text-link footer-cap" href={capabilityHref} download>Capability statement (PDF)</a>
         )}

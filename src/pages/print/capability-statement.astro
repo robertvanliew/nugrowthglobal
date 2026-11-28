@@ -6,21 +6,23 @@
  */
 import "../../styles/global.css";
 import { company } from "../../config/company";
-import { categories } from "../../data/supplies";
-import { has, primaryNaics, otherNaics, statusLines, email, phone, contactName, locationLine, pscCodes, nigpCodes, siteHost } from "../../lib/facts";
+import { services } from "../../data/services";
+import { has, primaryNaics, otherNaics, statusLines, email, phone, contactName, locationLine, pscCodes, nigpCodes, siteHost, paymentLine } from "../../lib/facts";
 
 const id = company.identifiers;
 const founder = company.founder.background.filter((d) => has(d));
 const data: { label: string; value: string; mono?: boolean }[] = [{ label: "Legal name", value: company.legalName }];
 if (id.uei.show && has(id.uei.value)) data.push({ label: "UEI", value: id.uei.value, mono: true });
 if (id.cage.show && has(id.cage.value)) data.push({ label: "CAGE", value: id.cage.value, mono: true });
+if (has(company.vaSccId)) data.push({ label: "Virginia SCC ID", value: company.vaSccId, mono: true });
 if (id.eva.show && has(id.eva.value)) data.push({ label: "eVA vendor ID", value: id.eva.value, mono: true });
-data.push({ label: "Primary NAICS", value: `${primaryNaics.code}`, mono: true });
+data.push({ label: "Primary NAICS", value: primaryNaics.code, mono: true });
 data.push({ label: "Secondary NAICS", value: otherNaics.map((n) => n.code).join(", "), mono: true });
 if (pscCodes.length) data.push({ label: "PSC", value: pscCodes.map((n) => n.code).join(", "), mono: true });
 if (nigpCodes.length) data.push({ label: "NIGP", value: nigpCodes.map((n) => n.code).join(", "), mono: true });
-for (const s of statusLines()) data.push({ label: "Certification", value: s });
-if (company.acceptsPurchaseCards) data.push({ label: "Payment", value: "Government purchase cards accepted" });
+for (const s of statusLines()) data.push({ label: "Status", value: s });
+if (paymentLine) data.push({ label: "Payment", value: `${paymentLine} accepted` });
+data.push({ label: "EIN and W-9", value: "Provided on request" });
 data.push({ label: "Formed", value: `${company.formedYear}, Virginia`, mono: false });
 
 const contact: { label: string; value: string }[] = [];
@@ -31,9 +33,9 @@ if (locationLine) contact.push({ label: "Location", value: locationLine });
 if (siteHost) contact.push({ label: "Web", value: `https://${siteHost}` });
 
 const differentiators = [
-  { t: "One focused lane", d: "Maintenance and facility supplies only, so every quote stays inside what we know." },
-  { t: "Authorized-distributor sourcing", d: "Manufacturer, part number and spec documentation provided with the quote on request." },
-  { t: "One accountable contact", d: "Written, itemized quotes within one business day, and the same person from quote to delivery." },
+  { t: "Two service lines, run directly", d: "Courier and delivery logistics, and custodial support, quoted and managed directly." },
+  { t: "Documented work", d: "Route logs, proof-of-delivery confirmations and quality-assurance checklists on every run and shift." },
+  { t: "One accountable contact", d: "Written quotes within one business day; the owner oversees each contract from kickoff to daily operations." },
 ];
 ---
 <!doctype html>
@@ -48,7 +50,7 @@ const differentiators = [
       <header class="cs-head">
         <div class="cs-brand">
           <p class="cs-wordmark">{company.logo.markOnNavy ? <img src={company.logo.markOnNavy} alt="" class="cs-logo" /> : <span class="cs-mark" aria-hidden="true"></span>}Nugrowth Global</p>
-          <p class="cs-pos">Maintenance and facility supplies for government buyers. Virginia small business.</p>
+          <p class="cs-pos">Courier logistics and facility support services for public agencies and healthcare systems. Minority-owned Virginia small business.</p>
         </div>
         <div class="cs-title">
           <p class="cs-legal">{company.legalName}</p>
@@ -61,8 +63,8 @@ const differentiators = [
           <section>
             <h2>Core competencies</h2>
             <dl class="cs-comp">
-              {categories.map((c) => (
-                <div><dt>{c.name}</dt><dd>{c.summary}</dd></div>
+              {services.map((c) => (
+                <div><dt>{c.name} <span class="cs-code">NAICS {c.naics.join(", ")} · PSC {c.psc.join(", ")} · NIGP {c.nigp.join(", ")}</span></dt><dd>{c.bullets.join(". ")}.</dd></div>
               ))}
             </dl>
           </section>
@@ -132,6 +134,7 @@ const differentiators = [
   .cs-comp div { padding: 6pt 0; border-bottom: 1px solid var(--line); }
   .cs-comp dt { font-weight: 600; color: var(--ink); }
   .cs-comp dd { color: var(--muted); }
+  .cs-code { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 8pt; color: var(--gold-ink); margin-top: 1pt; }
   .cs-diff { list-style: none; padding: 0; margin: 0; }
   .cs-diff li { padding: 6pt 0; border-bottom: 1px solid var(--line); color: var(--muted); }
   .cs-diff strong { color: var(--ink); font-weight: 600; }

@@ -5,12 +5,11 @@
  * Never type a placeholder, "pending" or a guess into a value. Leave it empty until
  * the real fact exists, then fill it in. No other code change is needed.
  *
- * Still needed from Keith (NUGROWTH_BUILD_BRIEF.md, section 11):
- *   email, phone, contact name, city, logo SVG, final primary NAICS, verified PSC/NIGP,
- *   UEI, CAGE, eVA vendor ID, certifications, founder details, veteran status, card processor.
+ * Still needed from Keith: UEI and CAGE (SAM.gov validation in progress), eVA vendor ID,
+ *   SWaM certificate, 2 to 3 true details about his logistics background.
  *
- * Parked lanes (janitorial services, medical, transportation, IT, security) stay out of
- * this file entirely, even if they are registered in SAM.gov.
+ * Not published on purpose: the street address (city and state only) and the EIN
+ *   (buyers get it from the W-9, on request).
  */
 
 export interface Code {
@@ -26,15 +25,19 @@ export const company = {
   /** Bare domain, no protocol. */
   domain: "nugrowthglobal.com",
   /** Contact email. Must be on nugrowthglobal.com. */
-  email: "",
+  email: "procurement@nugrowthglobal.com",
   /** Business phone, e.g. "(540) 000-0000". */
-  phone: "",
+  phone: "(804) 986-8246",
   /** City and state only. Never a street address. */
-  location: { city: "", state: "VA", stateName: "Virginia" },
+  location: { city: "Glen Allen", state: "VA", stateName: "Virginia" },
+  /** Public service area line */
+  serviceArea: "Greater Richmond, Central Virginia and statewide or regional contracts",
+  /** Virginia State Corporation Commission entity ID (public record) */
+  vaSccId: "12109620",
   formedYear: 2026,
 
   /** Named contact shown on Government Buyers and the capability statement. */
-  contact: { name: "", title: "" },
+  contact: { name: "Keith Lin Sutton Jr.", title: "Owner" },
 
   /**
    * Logo mark (the navy and gold "N" with a rising arrow), shown beside the "NUGROWTH GLOBAL" wordmark.
@@ -52,57 +55,44 @@ export const company = {
 
   registrations: {
     samActive: false,
-    evaRegistered: false,
+    evaRegistered: true,
     /** Virginia SBSD: small / minority-owned */
     swamCertified: false,
     microCertified: false,
     /** Only if certified and Keith wants it shown */
     veteranOwned: false,
+    /** Ownership fact, shown as "minority-owned" (not "certified") until SWaM is issued */
+    minorityOwned: true,
   },
 
-  /** Set true once a card processor is live. */
-  acceptsPurchaseCards: false,
+  /** Government purchase cards (GPC) and ACH, per Keith (November 2026). */
+  acceptsPurchaseCards: true,
+  acceptsACH: true,
 
-  /** Keith must confirm the primary code before launch. It must match SAM.gov. */
+  /** Keith's registered codes (November 2026 update). Must match SAM.gov and eVA. */
   naics: [
-    { code: "423840", label: "Industrial Supplies Merchant Wholesalers", primary: true },
-    { code: "423710", label: "Hardware Merchant Wholesalers" },
-    { code: "423850", label: "Service Establishment Equipment and Supplies Merchant Wholesalers" },
-    { code: "424130", label: "Industrial and Personal Service Paper Merchant Wholesalers" },
-    { code: "424350", label: "Clothing and Clothing Accessories Merchant Wholesalers" },
-    { code: "423990", label: "Other Miscellaneous Durable Goods Merchant Wholesalers" },
+    { code: "492110", label: "Couriers and Express Delivery Services", primary: true },
+    { code: "561720", label: "Janitorial Services" },
+    { code: "492210", label: "Local Messengers and Local Delivery" },
   ] as Code[],
 
-  /**
-   * PSC and NIGP came from Keith's draft code bank and are UNVERIFIED.
-   * Check each against the federal PSC manual and eVA's commodity code lookup,
-   * then set codesVerified to true. Until then no PSC or NIGP code renders anywhere.
-   */
-  codesVerified: false,
+  /** Federal PSC and Virginia NIGP codes, as registered by Keith. */
+  codesVerified: true,
   psc: [
-    { code: "5305", label: "Screws" },
-    { code: "5306", label: "Bolts" },
-    { code: "5310", label: "Nuts and Washers" },
-    { code: "6230", label: "Electric Portable and Hand Lighting Equipment" },
-    { code: "8415", label: "Clothing, Special Purpose" },
-    { code: "8540", label: "Toiletry Paper Products" },
+    { code: "R602", label: "Support: Administrative, Courier/Messenger" },
+    { code: "S201", label: "Housekeeping: Custodial Janitorial" },
   ] as Code[],
   nigp: [
-    { code: "320-00", label: "Fasteners: Bolts, Nuts, Pins, Rivets, Screws" },
-    { code: "345-00", label: "First Aid and Safety Equipment and Supplies" },
-    { code: "445-00", label: "Hand Tools, Accessories and Supplies" },
-    { code: "450-00", label: "Hardware and Related Items" },
-    { code: "200-00", label: "Clothing: Uniform, Weather and Work Related" },
-    { code: "485-00", label: "Janitorial Supplies, General Line" },
-    { code: "640-00", label: "Paper and Plastic Products, Disposable" },
+    { code: "962-24", label: "Courier and Delivery Services, Including Air Courier" },
+    { code: "910-39", label: "Janitorial and Custodial Services" },
   ] as Code[],
 
   /**
-   * Capability statement. Generate it with `npm run pdf` (built from this file),
-   * then set `available: true`. Every link to it stays hidden until then.
+   * Capability statement. Generated by `npm run pdf` from this file.
+   * Links appear wherever `available` is true.
    */
   capabilityStatement: {
-    available: false,
+    available: true,
     path: "/nugrowth-global-capability-statement.pdf",
   },
 

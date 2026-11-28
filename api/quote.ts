@@ -127,7 +127,7 @@ export async function POST(req: Request): Promise<Response> {
     return reply(req, 503, { ok: false, message: "The quote form is not accepting requests right now. Please try again later." });
   }
 
-  const catLabel = categoryLabel(fields.category) || "Supplies";
+  const catLabel = categoryLabel(fields.category) || "Services";
   const rows = (Object.keys(FIELD_LABELS) as (keyof typeof FIELD_LABELS)[])
     .filter((k) => k !== "file")
     .map((k) => [FIELD_LABELS[k], k === "category" ? catLabel : k === "neededBy" ? prettyDate(fields.neededBy) : fields[k as keyof QuoteFields]] as [string, string])

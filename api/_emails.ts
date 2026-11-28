@@ -37,7 +37,7 @@ export interface EmailContext {
 export const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-/** "Safety gear and PPE" -> "safety gear and PPE" (lowercase only the first letter, keep acronyms) */
+/** "Custodial services" -> "custodial services" (lowercase only the first letter, keep acronyms) */
 export const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** "2026-12-08" -> "Tue, Dec 8, 2026"; anything else is returned unchanged */
@@ -114,7 +114,7 @@ function shell(opts: { preheader: string; body: string; ctx: EmailContext }): st
       ${body}
       <tr><td class="px" style="padding:28px 40px 32px;border-top:1px solid ${LINE};background:#FBFAF7;">
         <p style="margin:0 0 6px;font:600 13px/1.5 ${SANS};color:${INK};">${esc(ctx.legalName)}</p>
-        <p style="margin:0;font:400 13px/1.6 ${SANS};color:${MUTED};">Maintenance and facility supplies for government buyers. Virginia small business.</p>
+        <p style="margin:0;font:400 13px/1.6 ${SANS};color:${MUTED};">Courier logistics and facility support services for public agencies. Minority-owned Virginia small business.</p>
         <p style="margin:10px 0 0;font:400 13px/1.6 ${SANS};color:${MUTED};">
           <a href="${ctx.siteUrl}/" style="color:${NAVY};text-decoration:underline;">${esc(ctx.siteUrl.replace(/^https?:\/\//, ""))}</a>${ctx.companyEmail ? ` &nbsp;·&nbsp; <a href="mailto:${esc(ctx.companyEmail)}" style="color:${NAVY};text-decoration:underline;">${esc(ctx.companyEmail)}</a>` : ""}
         </p>
@@ -222,14 +222,14 @@ export function confirmationEmail(ctx: EmailContext) {
   const first = ctx.buyerName.trim().split(/\s+/)[0] ?? "";
   const steps: [string, string][] = [
     ["Received", "Your request is logged under the reference above."],
-    ["Written quote", `Itemized pricing, lead time and any documentation you asked for, by ${fmtET(ctx.respondBy, false)}.`],
+    ["Written quote", `Pricing per route, per mile or monthly, with our capability statement and registration details, by ${fmtET(ctx.respondBy, false)}.`],
     ["Questions first", "If anything in the request is unclear, we ask before we price it."],
   ];
   const body = `
       <tr><td class="px" style="padding:40px 40px 8px;">
         <p style="margin:0 0 10px;font:600 13px/1.4 ${SANS};color:${GOLD_INK};">Request received</p>
         <h1 class="h1" style="margin:0;font:400 34px/1.15 ${SERIF};color:${NAVY};letter-spacing:-0.01em;">Thank you${first ? `, ${esc(first)}` : ""}. Your written quote is on its way.</h1>
-        <p style="margin:18px 0 0;font:400 16px/1.65 ${SANS};color:${INK};">We received your request for ${esc(lowerFirst(ctx.categoryLabel))} and will send a written, itemized quote within one business day.</p>
+        <p style="margin:18px 0 0;font:400 16px/1.65 ${SANS};color:${INK};">We received your request for ${esc(lowerFirst(ctx.categoryLabel))} and will send a written quote within one business day.</p>
       </td></tr>
       <tr><td class="px" style="padding:28px 40px 8px;">
         ${refStrip([
@@ -262,14 +262,14 @@ ${steps
         ${ctx.attachmentName ? `<p style="margin:12px 0 0;font:400 13px/1.6 ${SANS};color:${MUTED};">Attachment received: ${esc(ctx.attachmentName)}</p>` : ""}
       </td></tr>
       <tr><td class="px" style="padding:28px 40px 40px;">
-        <p style="margin:0 0 18px;font:400 15px/1.65 ${SANS};color:${INK};">Need to add an item or change a quantity? Reply to this email and quote <span style="font-family:${MONO};color:${NAVY};">${esc(ctx.ref)}</span>.</p>
+        <p style="margin:0 0 18px;font:400 15px/1.65 ${SANS};color:${INK};">Need to add a stop, a site or a detail? Reply to this email and quote <span style="font-family:${MONO};color:${NAVY};">${esc(ctx.ref)}</span>.</p>
         ${button(`${ctx.siteUrl}/government-buyers`, "View our vendor data")}
       </td></tr>`;
 
   const text = [
     `Thank you${first ? `, ${first}` : ""}. Your written quote is on its way.`,
     "",
-    `We received your request for ${lowerFirst(ctx.categoryLabel)} and will send a written, itemized quote within one business day.`,
+    `We received your request for ${lowerFirst(ctx.categoryLabel)} and will send a written quote within one business day.`,
     "",
     `Your reference: ${ctx.ref}`,
     `Quote by:       ${fmtET(ctx.respondBy, false)}`,
@@ -284,7 +284,7 @@ ${steps
     `Need to add something? Reply to this email and quote ${ctx.ref}.`,
     "",
     ctx.legalName,
-    "Maintenance and facility supplies for government buyers. Virginia small business.",
+    "Courier logistics and facility support services for public agencies. Minority-owned Virginia small business.",
     `${ctx.siteUrl}/government-buyers`,
   ].join("\n");
 

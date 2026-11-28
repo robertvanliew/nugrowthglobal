@@ -4,8 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { categories } from "../src/data/supplies.ts";
-import { items } from "../src/data/items.ts";
+import { services } from "../src/data/services.ts";
 
 const root = path.resolve(".");
 const outDir = path.join(root, "public", "og");
@@ -26,27 +25,17 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 
 /** kicker: small line above the title; title: big serif; meta: [label, value] pairs along the bottom */
 const pages = [
-  { path: "/", kicker: "Virginia small business · Government supplier", title: "Maintenance and facility supplies for government", meta: [["Primary NAICS", "423840"], ["Quote", "1 business day"], ["Web", "nugrowthglobal.com"]] },
-  { path: "/supplies", kicker: "Supplies", title: "Hardware, safety gear, workwear and janitorial supplies", meta: [["Sourcing", "Authorized distributors"], ["Quote", "1 business day"]] },
-  ...categories.map((c) => ({
-    path: `/supplies/${c.slug}`,
-    kicker: "Supplies",
-    title: c.name,
-    meta: [["NAICS", c.naics.join(" · ")], ["Quote", "1 business day"]],
+  { path: "/", kicker: "Minority-owned Virginia small business", title: "Courier logistics and facility support for public agencies", meta: [["Primary NAICS", "492110"], ["Quote", "1 business day"], ["Web", "nugrowthglobal.com"]] },
+  { path: "/services", kicker: "Services", title: "Courier, same-day delivery and custodial services", meta: [["NAICS", "492110 · 561720 · 492210"], ["Quote", "1 business day"]] },
+  ...services.map((s) => ({
+    path: `/services/${s.slug}`,
+    kicker: "Services",
+    title: s.name,
+    meta: [["NAICS", s.naics.join(" · ")], ["PSC", s.psc.join(" · ")], ["NIGP", s.nigp.join(" · ")]],
   })),
-  ...items.map((i) => {
-    const cat = categories.find((c) => c.slug === i.category);
-    const std = i.standards?.[0]?.[0];
-    return {
-      path: `/supplies/${i.category}/${i.slug}`,
-      kicker: cat ? cat.name : "Supplies",
-      title: i.name,
-      meta: [...(std ? [["Standard", std]] : []), ["Unit", i.unit.split(";")[0]], ["Quote", "1 business day"]],
-    };
-  }),
-  { path: "/government-buyers", kicker: "Government buyers", title: "Vendor data: identifiers, codes and contact", meta: [["Primary NAICS", "423840"], ["Formed", "2026, Virginia"]] },
-  { path: "/about", kicker: "About", title: "A new firm, deliberately narrow", meta: [["Formed", "2026"], ["Based in", "Virginia"]] },
-  { path: "/request-a-quote", kicker: "Request a quote", title: "Send the requirement. Get a written quote.", meta: [["Response", "Within 1 business day"], ["Attach", "RFQ as PDF"]] },
+  { path: "/government-buyers", kicker: "Government buyers", title: "Vendor data, codes and capability statement", meta: [["Primary NAICS", "492110"], ["VA SCC ID", "12109620"]] },
+  { path: "/about", kicker: "About", title: "A new firm, deliberately narrow", meta: [["Formed", "2026"], ["Based in", "Glen Allen, Virginia"]] },
+  { path: "/request-a-quote", kicker: "Request a quote", title: "Send the scope. Get a written quote.", meta: [["Response", "Within 1 business day"], ["Attach", "RFQ as PDF"]] },
 ];
 
 const fontUrl = (f) => "file:///" + path.join(root, "public", "fonts", f).replace(/\\/g, "/");
