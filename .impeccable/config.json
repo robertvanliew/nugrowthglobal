@@ -1,0 +1,38 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-11T06:26:44.529Z",
+        "reason": "Brief-pinned: NUGROWTH_BUILD_BRIEF.md section 4 specifies Geist for UI and body"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-11T06:26:44.648Z",
+        "reason": "Brief-pinned: NUGROWTH_BUILD_BRIEF.md section 4 specifies Geist Mono for codes and identifiers"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "newsreader fallback",
+        "createdAt": "2026-12-11T06:26:44.780Z",
+        "reason": "Metric-matched local fallback face for Newsreader (CLS control), not a separate typeface"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "geist fallback",
+        "createdAt": "2026-12-11T06:26:44.918Z",
+        "reason": "Metric-matched local fallback face for Geist (CLS control), not a separate typeface"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "helvetica",
+        "createdAt": "2026-12-11T06:26:45.048Z",
+        "reason": "Email-safe font stack in the Gmail signature generator; email clients cannot load the site's web fonts"
+      }
+    ]
+  }
+}
