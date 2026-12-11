@@ -54,7 +54,7 @@ Services: `src/data/services.ts`. FAQs: `src/data/faq.ts`.
 ## Notes
 
 - RFQ uploads are capped at 4 MB because Vercel functions accept at most 4.5 MB per request. The brief asks for 10 MB; that needs direct uploads to storage (for example Vercel Blob client uploads).
-- The logo mark is redrawn as SVG from the client's logo PNG by `tools/brand.mjs` (writes `public/brand/*.svg`, `public/favicon.svg` and `tools/icon.html`). `public/og.png`, `logo.png`, `apple-touch-icon.png` and `favicon-32.png` are rendered from `tools/og.html` and `tools/icon.html` with headless Chrome.
+- The logo mark is redrawn as SVG from the client's logo PNG by `tools/brand.mjs` (writes `public/brand/*.svg`, `public/favicon.svg` and `tools/icon.html`). `logo.png`, `apple-touch-icon.png` and `favicon-32.png` are rendered from `tools/icon.html` with headless Chrome. `public/og.png` (the fallback share image) is a copy of the home card, written by `npm run og`.
 - Developer credit: "Site by Robert Van Liew" (robertvanliew.com) in the footer, and as `creator` in the WebSite schema.
 - Fonts (Newsreader, Geist, Geist Mono; SIL OFL) are self-hosted Latin subsets in `public/fonts/`.
 

@@ -80,4 +80,6 @@ for (const p of pages) {
   else console.error("failed:", slug);
 }
 fs.rmSync(tmp, { recursive: true, force: true });
+// /og.png is the site-wide fallback and the Organization schema image: keep it identical to the home card.
+fs.copyFileSync(path.join(outDir, "home.png"), path.join(root, "public", "og.png"));
 console.log(`Wrote ${n} of ${pages.length} share images to public/og/`);
