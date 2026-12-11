@@ -28,7 +28,7 @@ const hasUses = codes.some((c) => uses[c.code]);
         {codes.map((c) => (
           <tr>
             <td class="mono code-cell">{c.code}{c.primary && <span class="primary-tag">Primary</span>}</td>
-            <td>{c.label}</td>
+            <td>{c.label || <span class="muted">Title as listed in eVA</span>}</td>
             {hasUses && <td class="muted">{uses[c.code] ?? ""}</td>}
             <td class="copy-cell">
               <button type="button" class="vdb-copy" data-copy={c.code} data-copy-label={kind} aria-label={`Copy ${kind} ${c.code}`}>

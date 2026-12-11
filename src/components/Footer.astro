@@ -28,7 +28,8 @@ const cols = [
     <div class="grid-12 footer-grid">
       <div class="footer-id">
         <p class="footer-name">{company.legalName}</p>
-        <p class="footer-pos">Courier logistics and facility support services for public agencies. Minority-owned Virginia small business.</p>
+        <p class="footer-pos">{company.tagline.charAt(0).toUpperCase() + company.tagline.slice(1)}.</p>
+        <p class="footer-pos footer-terms">Virginia-based small business · Prime and subcontracting · Micro-purchases and Quick Quotes</p>
         {(email || phone) && (
           <ul class="footer-contact">
             {email && <li><a class="text-link" href={`mailto:${email}`}>{email}</a></li>}
@@ -80,11 +81,12 @@ const cols = [
     letter-spacing: -0.015em;
     font-variation-settings: "opsz" 28;
   }
-  .footer-pos { margin-top: 0.75rem; color: var(--muted); max-width: 34ch; }
+  .footer-pos { margin-top: 0.75rem; color: var(--muted); max-width: 36ch; }
+  .footer-terms { font-size: 0.875rem; }
   .footer-contact { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.25rem; }
   .footer-contact a { display: inline-flex; min-height: 32px; align-items: center; }
   .footer-h { margin-bottom: 0.875rem; }
-  .footer-cap { display: inline-flex; margin-top: 1rem; min-height: 44px; align-items: center; }
+  .footer-cap { display: inline-flex; margin-top: 1rem; margin-right: 1.5rem; min-height: 44px; align-items: center; }
   .footer-col ul { list-style: none; margin: 0; padding: 0; }
   .footer-group + .footer-group { margin-top: 1.75rem; }
   .footer-col a {

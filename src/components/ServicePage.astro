@@ -7,7 +7,8 @@ import Icon from "./Icon.astro";
 import { services, type ServicePillar } from "../data/services";
 import { faqs, faqSchema } from "../data/faq";
 import { company } from "../config/company";
-import { siteUrl, naicsLabel, pscLabel, nigpLabel, capabilityHref } from "../lib/facts";
+import { siteUrl, naicsLabel, pscLabel, nigpLabel, unspscLabel, capabilityHref } from "../lib/facts";
+import VendorDataBlock from "./VendorDataBlock.astro";
 
 interface Props { service: ServicePillar }
 const { service } = Astro.props;
@@ -42,11 +43,14 @@ if (pageFaqs.length) schema.push(faqSchema(pageFaqs));
     <a href={`/request-a-quote?category=${service.slug}`} class="btn btn-primary head-cta">Request a quote <Icon name="arrow-right" /></a>
     <dl slot="aside" class="facts">
       <div><dt class="label">NAICS</dt><dd>{service.naics.map((c) => <span class="code-line"><span class="mono">{c}</span> <span class="muted">{naicsLabel(c)}</span></span>)}</dd></div>
+      {company.codesVerified && service.unspsc.length > 0 && (
+        <div><dt class="label">UNSPSC</dt><dd>{service.unspsc.map((c) => <span class="code-line"><span class="mono">{c}</span> <span class="muted">{unspscLabel(c)}</span></span>)}</dd></div>
+      )}
       {company.codesVerified && service.psc.length > 0 && (
         <div><dt class="label">PSC</dt><dd>{service.psc.map((c) => <span class="code-line"><span class="mono">{c}</span> <span class="muted">{pscLabel(c)}</span></span>)}</dd></div>
       )}
       {company.codesVerified && service.nigp.length > 0 && (
-        <div><dt class="label">NIGP</dt><dd>{service.nigp.map((c) => <span class="code-line"><span class="mono">{c}</span> <span class="muted">{nigpLabel(c)}</span></span>)}</dd></div>
+        <div><dt class="label">NIGP</dt><dd class="mono">{service.nigp.join(" · ")}</dd></div>
       )}
       <div><dt class="label">Pricing</dt><dd>{service.pricing}</dd></div>
     </dl>
@@ -58,6 +62,7 @@ if (pageFaqs.length) schema.push(faqSchema(pageFaqs));
         <h2 id="scope-title" class="h3">Scope of service</h2>
         <p class="muted">Quoted to your schedule, sites and statement of work.</p>
       </div>
+      {service.limits && <p class="limits"><strong>Scope limits.</strong> {service.limits}</p>}
       <div class="table-scroll" role="region" aria-label="Scope of service" tabindex="0">
         <table class="data-table scope-table">
           <caption class="sr-only">{service.name}: scope of service</caption>
@@ -80,16 +85,23 @@ if (pageFaqs.length) schema.push(faqSchema(pageFaqs));
       </div>
       <div class="std-list">
         <ol class="rfq-list">
-          {(service.slug === "custodial-services"
-            ? ["Building type and address of each site", "Square footage and number of floors and restrooms", "Tasks and how often you need them", "Service hours and any security requirements", "Solicitation number or statement of work, if you have one"]
-            : ["Pickup and delivery addresses", "Schedule, time windows and frequency", "What is being moved and any handling needs", "Proof-of-delivery or logging requirements", "Solicitation number or statement of work, if you have one"]
-          ).map((r, i) => <li><span class="mono rfq-n" aria-hidden="true">{i + 1}</span>{r}</li>)}
+          {service.send.map((r, i) => <li><span class="mono rfq-n" aria-hidden="true">{i + 1}</span>{r}</li>)}
         </ol>
         <div class="send-actions">
           <a href={`/request-a-quote?category=${service.slug}`} class="btn btn-primary">Request a quote <Icon name="arrow-right" /></a>
           {capabilityHref && <a href={capabilityHref} class="arrow-link" download>Capability statement (PDF) <Icon name="download" size={18} /></a>}
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="svc-vdb-title">
+    <div class="wrap grid-12 std-grid">
+      <div class="std-side">
+        <h2 id="svc-vdb-title" class="h3">Official vendor data</h2>
+        <p class="muted">Identifiers and codes as text, ready for SAM.gov, eVA or your purchase order.</p>
+      </div>
+      <div class="std-list"><VendorDataBlock tone="paper" id="svc-vendor" /></div>
     </div>
   </section>
 
@@ -106,7 +118,7 @@ if (pageFaqs.length) schema.push(faqSchema(pageFaqs));
     </div>
   </section>
 
-  <QuoteBand title="Send the scope. Get a written quote." body="A route schedule, a statement of work, a square footage or a solicitation number is enough to start. The quote comes back in writing within one business day." />
+  <QuoteBand title="Send the scope. Get a written quote." body="A route, a statement of work, an item list or NSN, a square footage or a solicitation number is enough to start. Most Quick Quotes return within 24 business hours." />
 </Base>
 
 <style>
@@ -118,6 +130,7 @@ if (pageFaqs.length) schema.push(faqSchema(pageFaqs));
   .code-line + .code-line { margin-top: 0.25rem; }
   .items-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; margin-bottom: 2rem; }
   .items-head h2 { color: var(--navy); }
+  .limits { margin: -0.75rem 0 1.75rem; padding: 0.875rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); max-width: 72ch; font-size: 0.9375rem; }
   .scope-table tbody th { width: 26%; }
   .scope-table td:last-child { width: 20%; }
   .std-grid { row-gap: 1.5rem; }

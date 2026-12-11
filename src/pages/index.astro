@@ -9,53 +9,53 @@ import { services } from "../data/services";
 
 const steps = [
   {
-    title: "Send the scope or solicitation",
-    body: `Submit your RFQ, route schedule, statement of work or site square footage through the quote form${email ? " or by email" : ""}.`,
+    title: "Send the RFQ or Quick Quote request",
+    body: `Use the quote form${email ? " or email the procurement desk" : ""}: service location or route, scope or item and NSN details, and your target start date.`,
   },
   {
-    title: "Receive a written quote within one business day",
-    body: "Per-route, per-mile or monthly fixed pricing in writing, with the capability statement and registration details.",
+    title: "Receive a written quote, most within 24 business hours",
+    body: "Per-route, per-item or monthly pricing in writing, with the capability statement and vendor data.",
   },
   {
-    title: "Tracked work, accountable oversight",
-    body: "One point of contact from kickoff through daily route logs, proof-of-delivery confirmations and quality inspections.",
+    title: "PO or P-Card, then documented execution",
+    body: "One accountable contact from kickoff through chain-of-custody logs, inspection checklists and delivery confirmation.",
   },
 ];
 const reasons = [
   {
-    title: "Two service lines, run directly",
-    body: "Courier and delivery logistics, and custodial support. You know exactly what you are buying and who answers for it.",
+    title: "Procurement-ready compliance",
+    body: `Active Virginia LLC (SCC ID ${company.vaSccId}) and registered eVA supplier (${company.identifiers.eva.value}), with W-9, EIN on request and digital invoicing ready for rapid purchase order or P-Card onboarding.`,
   },
   {
-    title: "Documented on every run and every shift",
-    body: "Route logs, proof-of-delivery confirmations and quality-assurance checklists, available to the contracting office.",
+    title: "Accountable field and operational execution",
+    body: "Documented chain-of-custody logs, standardized custodial inspection checklists, vetted supplier sourcing and security-minded system monitoring, backed by U.S. Navy supply and watchstanding discipline and commercial operations leadership.",
   },
   {
-    title: "One accountable contact from kickoff to daily operations",
-    body: "The owner oversees each contract directly and answers for the schedule, the crew and the result.",
+    title: "Flexible prime and subcontracting capacity",
+    body: "Scalable for single-site micro-purchases, recurring local routes, equipment fulfillment, or teaming with prime contractors that need a responsive Virginia small-business partner.",
   },
 ];
 ---
 <Base
-  title="Nugrowth Global LLC | Courier and Custodial Services | Virginia"
-  description="Scheduled courier, same-day messenger delivery and custodial services for public agencies in Richmond and across Virginia. Minority-owned small business."
+  title="Nugrowth Global LLC | Facilities, Logistics and Supply for Government"
+  description="Courier logistics, custodial operations, tactical equipment supply and cybersecurity support for federal, state and municipal buyers. Virginia small business."
 >
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="sheet-head">
-        <p><span class="nw">Minority-owned Virginia small business&nbsp;<span aria-hidden="true">·</span></span> <span class="nw">Government service contractor</span></p>
-        <p class="sheet-head-r"><span class="sheet-head-name">{company.legalName} <span aria-hidden="true">·</span> </span>Formed {company.formedYear}</p>
+        <p><span class="nw">Virginia-based small business&nbsp;<span aria-hidden="true">·</span></span> <span class="nw">SWaM certification pending</span></p>
+        <p class="sheet-head-r"><span class="sheet-head-name">{company.legalName} <span aria-hidden="true">·</span> </span>eVA {company.identifiers.eva.value}</p>
       </div>
       <div class="grid-12 hero-grid">
         <div class="hero-main" data-enter>
-          <h1 id="hero-title" class="display hero-title">Reliable courier logistics and facility support services for public agencies and healthcare systems</h1>
-          <p class="lede hero-sub">{company.legalName} delivers scheduled route courier, pharmacy, clinic supply and administrative transport, and commercial custodial services for federal, state and local buyers across Virginia and the Mid-Atlantic.</p>
+          <h1 id="hero-title" class="display hero-title">Mission-ready facilities support, logistics, defense supply and technical services for public-sector buyers</h1>
+          <p class="lede hero-sub">{company.legalName} delivers dependable, SLA-driven courier logistics, custodial facility operations, military and tactical equipment supply, and cybersecurity technical support for federal, state and municipal agencies and prime contractors, structured for micro-purchases, eVA Quick Quotes and scheduled task orders.</p>
           <div class="hero-actions">
-            <a href="/request-a-quote" class="btn btn-primary btn-lg">Request a quote <Icon name="arrow-right" /></a>
+            <a href="/request-a-quote" class="btn btn-primary btn-lg">Request a quick quote <Icon name="arrow-right" /></a>
             {capabilityHref && (
-              <a href={capabilityHref} class="arrow-link" download>
-                Download capability statement <Icon name="download" size={18} />
+              <a href={capabilityHref} class="btn btn-secondary btn-lg" download>
+                Download capability statement (PDF) <Icon name="download" size={18} />
               </a>
             )}
           </div>
@@ -64,20 +64,20 @@ const reasons = [
         <div class="hero-glance" data-enter>
           <dl class="glance">
             <div class="glance-row">
-              <dt>Services</dt>
-              <dd>Scheduled courier and medical supply logistics, local messenger delivery, custodial support</dd>
+              <dt>Capabilities</dt>
+              <dd>Courier and logistics, custodial and facilities support, tactical and industrial equipment, cybersecurity support</dd>
             </div>
             <div class="glance-row">
               <dt>Buyers</dt>
-              <dd>Federal, Commonwealth of Virginia (eVA), municipal and healthcare agencies</dd>
+              <dd>Federal, state and municipal agencies and prime contractors</dd>
             </div>
             <div class="glance-row">
-              <dt>Service area</dt>
-              <dd>Greater Richmond, Central Virginia, statewide and regional contracts</dd>
+              <dt>Buying paths</dt>
+              <dd>P-Card micro-purchases, eVA Quick Quotes, purchase orders (Net 30), task orders</dd>
             </div>
             <div class="glance-row">
               <dt>Quote</dt>
-              <dd>Written quote or capability response within one business day</dd>
+              <dd>Most Quick Quotes within 24 business hours</dd>
             </div>
             <div class="glance-row">
               <dt>Primary NAICS</dt>
@@ -90,19 +90,19 @@ const reasons = [
     </div>
   </section>
 
-  <!-- Three service pillars -->
+  <!-- Four capability pillars -->
   <section class="cats" aria-labelledby="cats-title">
     <div class="wrap">
-      <h2 id="cats-title" class="sr-only">Services</h2>
+      <h2 id="cats-title" class="sr-only">Capability pillars</h2>
       <div class="cats-grid">
         {services.map((c) => (
           <article class="cat">
-            <p class="cat-codes mono" aria-label={`NAICS ${c.naics.join(", ")}, NIGP ${c.nigp.join(", ")}, PSC ${c.psc.join(", ")}`}>NAICS {c.naics.join(" · ")} <span aria-hidden="true">·</span> NIGP {c.nigp.join(" · ")} <span aria-hidden="true">·</span> PSC {c.psc.join(" · ")}</p>
+            <p class="cat-codes mono">NAICS {c.naics.join(" · ")}{c.unspsc.length > 0 && <> <span aria-hidden="true">·</span> UNSPSC {c.unspsc.join(" · ")}</>}</p>
             <h3 class="cat-title"><a href={`/services/${c.slug}`}>{c.name}</a></h3>
             <ul class="cat-list">
               {c.bullets.map((e) => <li>{e}</li>)}
             </ul>
-            <a href={`/services/${c.slug}`} class="arrow-link" aria-hidden="true" tabindex="-1">See the service <Icon name="arrow-right" size={18} /></a>
+            <a href={`/services/${c.slug}`} class="arrow-link" aria-hidden="true" tabindex="-1">See the capability <Icon name="arrow-right" size={18} /></a>
           </article>
         ))}
       </div>
@@ -113,8 +113,8 @@ const reasons = [
   <section class="ink-band on-ink" aria-labelledby="verify-title">
     <div class="wrap grid-12 ink-grid">
       <div class="ink-copy">
-        <h2 id="verify-title" class="h2">Everything you need to verify us</h2>
-        <p class="ink-lede">Identifiers and codes as text you can copy straight into SAM.gov, eVA or your purchase order. UEI and CAGE appear here as soon as SAM.gov validation completes.</p>
+        <h2 id="verify-title" class="h2">Official vendor data</h2>
+        <p class="ink-lede">Identifiers and codes as text you can copy straight into SAM.gov, eVA or your purchase order. SAM.gov UEI and CAGE and the Virginia SWaM certificate are in progress and appear here once issued.</p>
         <a href="/government-buyers" class="arrow-link ink-link">Government buyers page <Icon name="arrow-right" size={18} /></a>
       </div>
       <div class="ink-block">
@@ -139,12 +139,12 @@ const reasons = [
     </div>
   </section>
 
-  <!-- Why a focused vendor -->
+  <!-- Why procurement officers choose Nugrowth Global -->
   <section class="section why" aria-labelledby="why-title">
     <div class="wrap grid-12 why-grid">
       <div class="why-head">
-        <h2 id="why-title" class="h2">Why a focused vendor</h2>
-        <p class="muted why-lede">We are a new firm, formed in {company.formedYear}, and deliberately narrow. Here is what that means for your order.</p>
+        <h2 id="why-title" class="h2">Why procurement officers choose Nugrowth Global</h2>
+        <p class="muted why-lede">A new Virginia firm, formed in {company.formedYear}, built to be easy to buy from.</p>
       </div>
       <ul class="why-list">
         {reasons.map((r) => (
@@ -179,7 +179,7 @@ const reasons = [
   .sheet-head .nw { white-space: nowrap; }
   .hero-grid { padding-top: clamp(2.5rem, 6vw, 5.5rem); row-gap: 3.5rem; align-items: end; }
   .hero-main { grid-column: 1 / span 8; }
-  .hero-title { max-width: 16ch; color: var(--navy); }
+  .hero-title { max-width: 20ch; color: var(--navy); font-size: clamp(2.25rem, 4.6vw, 3.75rem); }
   .hero-sub { margin-top: clamp(1.5rem, 2.5vw, 2rem); max-width: 46ch; }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(2rem, 3vw, 2.75rem); }
   .btn-lg { min-height: 52px; padding: 0 1.625rem; font-size: 1.0625rem; }
@@ -201,17 +201,16 @@ const reasons = [
 
   /* Four categories: a 2x2 grid drawn with hairlines, no boxes */
   .cats { border-top: 1px solid var(--line); }
-  .cats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cat {
     display: flex;
     flex-direction: column;
     padding-block: clamp(2.5rem, 5vw, 4.5rem);
     position: relative;
   }
-  .cat { padding-inline: clamp(1.5rem, 3vw, 2.75rem); }
-  .cat:first-child { padding-left: 0; }
-  .cat:last-child { padding-right: 0; }
-  .cat:not(:last-child) { border-right: 1px solid var(--line); }
+  .cat:nth-child(odd) { padding-right: clamp(2rem, 5vw, 5rem); border-right: 1px solid var(--line); }
+  .cat:nth-child(even) { padding-left: clamp(2rem, 5vw, 5rem); }
+  .cat:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
   .cat-codes { margin-bottom: 1rem; }
   .cat-title {
     font-size: clamp(1.5rem, 2.4vw, 2rem);
@@ -294,9 +293,6 @@ const reasons = [
   }
 
   @media (max-width: 63.99rem) {
-    .cats-grid { grid-template-columns: 1fr; }
-    .cat { padding-inline: 0; }
-    .cat:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line); }
     .hero-main, .hero-glance { grid-column: 1 / -1; }
     .hero-glance { max-width: 36rem; }
     .ink-copy, .ink-block { grid-column: 1 / -1; }
@@ -304,8 +300,9 @@ const reasons = [
   }
   @media (max-width: 47.99rem) {
     .cats-grid { grid-template-columns: 1fr; }
-    .cat { padding-inline: 0; }
-    .cat:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line); }
+    .cat:nth-child(odd) { padding-right: 0; border-right: 0; }
+    .cat:nth-child(even) { padding-left: 0; }
+    .cat:not(:last-child) { border-bottom: 1px solid var(--line); }
     .steps { grid-template-columns: 1fr; row-gap: 2.75rem; }
     .sheet-head { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
     .sheet-head-name { display: none; }

@@ -44,7 +44,7 @@ const organization: Record<string, unknown> = {
   name: company.legalName,
   legalName: company.legalName,
   alternateName: company.shortName,
-  description: "Courier logistics and facility support services for public agencies. Minority-owned Virginia small business.",
+  description: "Integrated facilities support, custodial operations, defense supply and technical logistics for public-sector buyers. Virginia-based small business.",
   foundingDate: String(company.formedYear),
   naics: company.naics.map((n) => n.code).join(", "),
   areaServed: [
@@ -60,18 +60,19 @@ const organization: Record<string, unknown> = {
 };
 organization.logo = { "@type": "ImageObject", url: abs("/logo.png"), width: 512, height: 512 };
 organization.image = abs("/og.png");
-organization.slogan = "Reliable courier logistics and facility support services for public agencies";
+organization.slogan = "Mission-ready facilities support, logistics, defense supply and technical services for public-sector buyers";
 organization.knowsAbout = [
   "Government contracting",
   "Courier services",
   "Scheduled route courier",
-  "Medical supply logistics",
-  "Same-day messenger delivery",
-  "Document delivery",
+  "Chain-of-custody document delivery",
   "Janitorial services",
-  "Custodial services",
-  "Day porter services",
-  "Floor care",
+  "Custodial facilities support",
+  "Tactical equipment supply",
+  "Protective equipment",
+  "Industrial and facility hardware",
+  "IT monitoring support",
+  "Cybersecurity support",
 ];
 if (siteUrl) organization.url = `${siteUrl}/`;
 if (email) organization.email = email;

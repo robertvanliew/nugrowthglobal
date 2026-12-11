@@ -36,12 +36,16 @@ export const nigpCodes = company.codesVerified ? company.nigp : [];
 export const naicsLabel = (code: string) => company.naics.find((n) => n.code === code)?.label ?? "";
 export const pscLabel = (code: string) => company.psc.find((n) => n.code === code)?.label ?? "";
 export const nigpLabel = (code: string) => company.nigp.find((n) => n.code === code)?.label ?? "";
+export const unspscCodes = company.codesVerified ? company.unspsc : [];
+export const unspscLabel = (code: string) => company.unspsc.find((n) => n.code === code)?.label ?? "";
+/** NIGP codes marked primary in the config (shown in the vendor block); the rest appear in the code tables */
+export const primaryNigp = nigpCodes.filter((n) => n.primary);
 
 export const primaryNaics = company.naics.find((n) => n.primary) ?? company.naics[0];
 export const otherNaics = company.naics.filter((n) => n !== primaryNaics);
 
 export const locationLine = has(company.location.city)
-  ? `${company.location.city}, ${company.location.stateName}`
+  ? `${company.location.city}, ${company.location.state}${has(company.location.zip) ? ` ${company.location.zip}` : ""}`
   : "";
 
 export const capabilityHref = company.capabilityStatement.available ? company.capabilityStatement.path : "";
@@ -65,14 +69,18 @@ export function statusLines(): string[] {
   else if (r.swamCertified) lines.push("Virginia SWaM-certified small business");
   else if (r.minorityOwned) lines.push("Minority-owned Virginia small business");
   if (r.samActive) lines.push("Active registration in SAM.gov");
-  if (r.evaRegistered) lines.push("Registered vendor in eVA");
+  if (r.evaRegistered && !(company.identifiers.eva.show && has(company.identifiers.eva.value))) lines.push("Registered vendor in eVA");
   if (r.veteranOwned) lines.push("Veteran-owned small business");
   return lines;
 }
 
-export const paymentLine = [company.acceptsPurchaseCards && "Government purchase cards", company.acceptsACH && "ACH"]
-  .filter(Boolean)
-  .join(" and ");
+const payments = [
+  company.acceptsPurchaseCards && "Government purchase card (P-Card)",
+  company.acceptsACH && "ACH",
+  company.acceptsNet30PO && "purchase order (Net 30)",
+].filter(Boolean) as string[];
+/** "A, B and C" */
+export const paymentLine = payments.length > 1 ? `${payments.slice(0, -1).join(", ")} and ${payments.at(-1)}` : (payments[0] ?? "");
 
 /** Rows of the Vendor Data Block. Every row is flag- or value-driven. */
 export function vendorRows(): DataRow[] {
@@ -81,13 +89,15 @@ export function vendorRows(): DataRow[] {
   if (id.uei.show && has(id.uei.value)) rows.push({ label: "UEI", value: id.uei.value, copy: true });
   if (id.cage.show && has(id.cage.value)) rows.push({ label: "CAGE", value: id.cage.value, copy: true });
   if (has(company.vaSccId)) rows.push({ label: "VA SCC ID", value: company.vaSccId, copy: true });
-  if (id.eva.show && has(id.eva.value)) rows.push({ label: "eVA vendor ID", value: id.eva.value, copy: true });
+  if (id.eva.show && has(id.eva.value)) rows.push({ label: "eVA supplier ID", value: id.eva.value, copy: true });
+  if (!(id.uei.show && has(id.uei.value)) && company.inProgress.sam) rows.push({ label: "SAM.gov UEI / CAGE", value: company.inProgress.sam, plain: true });
+  if (!company.registrations.swamCertified && company.inProgress.swam) rows.push({ label: "Virginia SWaM", value: company.inProgress.swam, plain: true });
   rows.push({ label: "Primary NAICS", value: primaryNaics.code, note: primaryNaics.label, copy: true });
   if (otherNaics.length) rows.push({ label: "Also NAICS", value: otherNaics.map((n) => n.code).join(" · ") });
   if (pscCodes.length) rows.push({ label: "PSC", value: pscCodes.map((n) => n.code).join(" · ") });
-  if (nigpCodes.length) rows.push({ label: "NIGP", value: nigpCodes.map((n) => n.code).join(" · ") });
+  if (primaryNigp.length) rows.push({ label: "Primary NIGP", value: primaryNigp.map((n) => n.code).join(" · ") });
   for (const s of statusLines()) rows.push({ label: "Status", value: s, plain: true });
-  if (paymentLine) rows.push({ label: "Payment", value: `${paymentLine} accepted`, plain: true });
+  if (paymentLine) rows.push({ label: "Payment", value: paymentLine, plain: true });
   rows.push({ label: "EIN and W-9", value: "Provided on request", plain: true });
   if (has(locationLine)) rows.push({ label: "Location", value: locationLine, plain: true });
   rows.push({ label: "Formed", value: String(company.formedYear) });

@@ -7,7 +7,7 @@ import QuoteBand from "../components/QuoteBand.astro";
 import FaqList from "../components/FaqList.astro";
 import Icon from "../components/Icon.astro";
 import { company } from "../config/company";
-import { has, statusLines, capabilityHref, email, phone, telHref, contactName, pscCodes, nigpCodes, paymentLine } from "../lib/facts";
+import { has, statusLines, capabilityHref, email, phone, telHref, contactName, pscCodes, nigpCodes, unspscCodes, paymentLine } from "../lib/facts";
 import { services } from "../data/services";
 import { faqs, faqSchema } from "../data/faq";
 
@@ -23,17 +23,18 @@ const usesFor = (pick: (c: (typeof services)[number]) => string[]) => {
 const naicsUses = usesFor((c) => c.naics);
 const pscUses = usesFor((c) => c.psc);
 const nigpUses = usesFor((c) => c.nigp);
+const unspscUses = usesFor((c) => c.unspsc);
 const statuses = statusLines();
 ---
 <Base
-  title="Vendor Data and Capability Statement | Nugrowth Global"
-  description="NAICS, PSC and NIGP codes, VA SCC ID, payment terms, contact and the capability statement PDF for Nugrowth Global LLC, a minority-owned Virginia small business."
+  title="Official Vendor Data and Capability Statement | Nugrowth Global"
+  description="eVA supplier ID, VA SCC ID, NAICS, NIGP, UNSPSC and PSC codes, payment terms and the capability statement for Nugrowth Global LLC, a Virginia small business."
   breadcrumbs={breadcrumbs}
   schema={[faqSchema(pageFaqs)]}
 >
   <PageHeader
     title="Vendor data for government buyers"
-    lede={`${company.legalName} is a minority-owned Virginia small business providing courier logistics and custodial services to federal, state and local government. Everything on this page is text you can copy.`}
+    lede={`${company.legalName} is a Virginia-based small business providing courier logistics, custodial facilities support, tactical and industrial equipment supply and cybersecurity support to federal, state and municipal buyers and prime contractors. Everything on this page is text you can copy.`}
     breadcrumbs={breadcrumbs}
   >
     {capabilityHref && (
@@ -45,7 +46,7 @@ const statuses = statusLines();
     <div class="wrap grid-12 gb-grid">
       <div class="gb-side">
         <h2 id="vdb-title" class="h3">Vendor data block</h2>
-        <p class="muted gb-note">UEI and CAGE appear here as soon as SAM.gov validation completes, and the SWaM certificate once it is issued. EIN and W-9 on request.</p>
+        <p class="muted gb-note">SAM.gov UEI and CAGE: registration in progress. Virginia SWaM: application in progress. Each appears here once issued. EIN and W-9 on request.</p>
         {capabilityHref && (
           <a href={capabilityHref} class="arrow-link" download>Download capability statement (PDF) <Icon name="download" size={18} /></a>
         )}
@@ -78,12 +79,24 @@ const statuses = statusLines();
     </section>
   )}
 
+  {unspscCodes.length > 0 && (
+    <section class="section" aria-labelledby="unspsc-title">
+      <div class="wrap grid-12 gb-grid">
+        <div class="gb-side">
+          <h2 id="unspsc-title" class="h3">UNSPSC codes</h2>
+          <p class="muted gb-note">United Nations Standard Products and Services Codes, used by many state and university buyers.</p>
+        </div>
+        <div class="gb-main"><CodeTable kind="UNSPSC" codes={unspscCodes} uses={unspscUses} /></div>
+      </div>
+    </section>
+  )}
+
   {nigpCodes.length > 0 && (
     <section class="section" aria-labelledby="nigp-title">
       <div class="wrap grid-12 gb-grid">
         <div class="gb-side">
           <h2 id="nigp-title" class="h3">NIGP codes</h2>
-          <p class="muted gb-note">Commodity codes used in Virginia's eVA.</p>
+          <p class="muted gb-note">Commodity codes used in Virginia's eVA. Primary codes are 962-24, 910-39 and 920-37.</p>
         </div>
         <div class="gb-main"><CodeTable kind="NIGP" codes={nigpCodes} uses={nigpUses} /></div>
       </div>

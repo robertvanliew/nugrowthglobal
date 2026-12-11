@@ -25,17 +25,17 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 
 /** kicker: small line above the title; title: big serif; meta: [label, value] pairs along the bottom */
 const pages = [
-  { path: "/", kicker: "Minority-owned Virginia small business", title: "Courier logistics and facility support for public agencies", meta: [["Primary NAICS", "492110"], ["Quote", "1 business day"], ["Web", "nugrowthglobal.com"]] },
-  { path: "/services", kicker: "Services", title: "Courier, same-day delivery and custodial services", meta: [["NAICS", "492110 · 561720 · 492210"], ["Quote", "1 business day"]] },
+  { path: "/", kicker: "Virginia-based small business", title: "Facilities support, logistics, defense supply and technical services", meta: [["Primary NAICS", "492110"], ["eVA", "SUP376905"], ["Quick Quotes", "24 business hours"]] },
+  { path: "/services", kicker: "Capabilities", title: "Four capability pillars for public-sector buyers", meta: [["NAICS", "492110 · 561720 · 423990 · 541519"]] },
   ...services.map((s) => ({
     path: `/services/${s.slug}`,
-    kicker: "Services",
+    kicker: "Capabilities",
     title: s.name,
-    meta: [["NAICS", s.naics.join(" · ")], ["PSC", s.psc.join(" · ")], ["NIGP", s.nigp.join(" · ")]],
+    meta: [["NAICS", s.naics.join(" · ")], ...(s.unspsc.length ? [["UNSPSC", s.unspsc.join(" · ")]] : []), ...(s.nigp.length ? [["NIGP", s.nigp.slice(0, 2).join(" · ")]] : [])],
   })),
-  { path: "/government-buyers", kicker: "Government buyers", title: "Vendor data, codes and capability statement", meta: [["Primary NAICS", "492110"], ["VA SCC ID", "12109620"]] },
-  { path: "/about", kicker: "About", title: "A new firm, deliberately narrow", meta: [["Formed", "2026"], ["Based in", "Glen Allen, Virginia"]] },
-  { path: "/request-a-quote", kicker: "Request a quote", title: "Send the scope. Get a written quote.", meta: [["Response", "Within 1 business day"], ["Attach", "RFQ as PDF"]] },
+  { path: "/government-buyers", kicker: "Government buyers", title: "Official vendor data and capability statement", meta: [["VA SCC ID", "12109620"], ["eVA", "SUP376905"], ["Primary NAICS", "492110"]] },
+  { path: "/about", kicker: "About", title: "A new firm, deliberately narrow", meta: [["Formed", "2026"], ["Based in", "Glen Allen, VA"]] },
+  { path: "/request-a-quote", kicker: "Request a quote", title: "Submit an RFQ or Quick Quote", meta: [["Turnaround", "Most within 24 business hours"], ["Attach", "RFQ as PDF"]] },
 ];
 
 const fontUrl = (f) => "file:///" + path.join(root, "public", "fonts", f).replace(/\\/g, "/");

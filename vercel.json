@@ -44,6 +44,11 @@
   ],
   "redirects": [
     {
+      "source": "/services/messenger-delivery",
+      "destination": "/services/courier-logistics",
+      "permanent": true
+    },
+    {
       "source": "/supplies",
       "destination": "/services",
       "permanent": true

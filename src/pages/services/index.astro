@@ -8,6 +8,7 @@ import { services } from "../../data/services";
 import { faqs, faqSchema } from "../../data/faq";
 import { company } from "../../config/company";
 import { siteUrl, capabilityHref } from "../../lib/facts";
+import VendorDataBlock from "../../components/VendorDataBlock.astro";
 
 const pageFaqs = faqs["services"];
 const breadcrumbs = [{ name: "Services", href: "/services" }];
@@ -15,7 +16,7 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "OfferCatalog",
-    name: "Courier logistics and facility support services",
+    name: "Capability pillars",
     ...(siteUrl ? { url: `${siteUrl}/services` } : {}),
     provider: { "@id": `${siteUrl}/#organization` },
     itemListElement: services.map((s) => ({
@@ -27,21 +28,21 @@ const schema = [
 ];
 ---
 <Base
-  title="Courier and Custodial Services for Agencies | Nugrowth Global LLC"
-  description="Scheduled courier and medical supply logistics, same-day messenger delivery and custodial services for public agencies in Richmond and across Virginia."
+  title="Capabilities and Classification Codes | Nugrowth Global LLC"
+  description="Courier and logistics, custodial facilities support, tactical and industrial equipment supply, and cybersecurity support, with NAICS, NIGP, UNSPSC and PSC codes."
   breadcrumbs={breadcrumbs}
   schema={schema}
 >
   <PageHeader
-    title="Courier logistics and facility support services"
-    lede={`${company.legalName} provides scheduled route courier, pharmacy, clinic supply and administrative transport, same-day messenger delivery and commercial custodial services for federal, state and local buyers in Greater Richmond, Central Virginia and on statewide or regional contracts.`}
+    title="Four capability pillars"
+    lede={`${company.legalName} supports federal, state and municipal agencies and prime contractors across four capability pillars, each with its NAICS, NIGP, UNSPSC and PSC codes so you can match us to a solicitation at a glance.`}
     breadcrumbs={breadcrumbs}
   >
     <a href="/request-a-quote" class="btn btn-primary head-cta">Request a quote <Icon name="arrow-right" /></a>
     <dl slot="aside" class="facts">
       <div><dt class="label">NAICS</dt><dd class="mono">{company.naics.map((n) => n.code).join(" · ")}</dd></div>
       <div><dt class="label">Service area</dt><dd>{company.serviceArea}</dd></div>
-      <div><dt class="label">Quote</dt><dd>Written, within one business day</dd></div>
+      <div><dt class="label">Quote</dt><dd>Most Quick Quotes within 24 business hours</dd></div>
     </dl>
   </PageHeader>
 
@@ -66,9 +67,19 @@ const schema = [
     </div>
   </section>
 
+  <section class="section" aria-labelledby="vdb-title">
+    <div class="wrap grid-12 vdb-grid">
+      <div class="vdb-side">
+        <h2 id="vdb-title" class="h3">Official vendor data</h2>
+        <p class="muted">Identifiers and codes as text, ready for SAM.gov, eVA or your purchase order.</p>
+      </div>
+      <div class="vdb-main"><VendorDataBlock tone="paper" id="services-vendor" /></div>
+    </div>
+  </section>
+
   <FaqList items={pageFaqs} />
 
-  <QuoteBand title="Send the scope. Get a written quote." body="A route schedule, a statement of work, a square footage or a solicitation number is enough to start. The quote comes back in writing within one business day." />
+  <QuoteBand />
 </Base>
 
 <style>
@@ -80,7 +91,7 @@ const schema = [
   .svc-index li { border-bottom: 1px solid var(--line); }
   .svc-row {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) 5rem 2rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) 7rem 2rem;
     gap: 1rem 2rem;
     align-items: center;
     padding-block: clamp(1.5rem, 3vw, 2.25rem);
@@ -103,6 +114,12 @@ const schema = [
     .svc-row:hover .svc-go { transform: translateX(4px); }
   }
   .cap { margin-top: 1.75rem; }
+  .vdb-grid { row-gap: 1.5rem; }
+  .vdb-side { grid-column: 1 / span 4; display: grid; gap: 0.75rem; align-content: start; }
+  .vdb-side h2 { color: var(--navy); }
+  .vdb-side p { max-width: 34ch; font-size: 0.9375rem; }
+  .vdb-main { grid-column: 5 / span 8; }
+  @media (max-width: 63.99rem) { .vdb-side, .vdb-main { grid-column: 1 / -1; } }
   @media (max-width: 47.99rem) {
     .svc-row { grid-template-columns: minmax(0, 1fr) 2rem; gap: 0.5rem 1rem; }
     .svc-name { grid-column: 1; }

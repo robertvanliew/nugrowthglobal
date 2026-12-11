@@ -12,7 +12,7 @@ const veteran = company.registrations.veteranOwned;
 ---
 <Base
   title="About Nugrowth Global LLC | Virginia Small Business"
-  description="Nugrowth Global LLC is a minority-owned Virginia small business formed in 2026 that provides courier logistics and custodial services to public agencies."
+  description="Nugrowth Global LLC is a Virginia-based small business in Glen Allen providing facilities support, logistics, equipment and technical services to public buyers."
   breadcrumbs={breadcrumbs}
 >
   <PageHeader title="A new firm, deliberately narrow" breadcrumbs={breadcrumbs}>
@@ -27,15 +27,15 @@ const veteran = company.registrations.veteranOwned;
   <section class="section">
     <div class="wrap grid-12">
       <div class="about-body prose">
-        <p class="about-first">{company.legalName} is a minority-owned Virginia small business, based in Glen Allen, that provides courier logistics and facility support services to public agencies and healthcare systems: scheduled route courier, pharmacy, clinic supply and administrative transport, same-day messenger delivery and commercial custodial services.</p>
+        <p class="about-first">{company.legalName} is a Virginia-based small business in Glen Allen that serves federal, state and municipal agencies and prime contractors across four capabilities: courier, messenger and scheduled logistics; custodial and janitorial facilities support; military, tactical and industrial equipment supply; and cybersecurity and technical monitoring support.</p>
 
         {founderDetails.length > 0 && (
-          <p>{founderName ? `${founderName} founded the company after a career in logistics. ` : "The company's founder comes from logistics. "}{founderDetails.join(" ")}</p>
+          <p>{founderDetails.join(" ")}</p>
         )}
 
-        <p>We formed the company in {company.formedYear}. We are new, and we say so: there is no past-performance list on this site because we have not built one yet. What we do offer is a narrow scope, written quotes within one business day, documented work on every run and every shift, and one person accountable for your contract from kickoff to daily operations.</p>
+        <p>We formed the company in {company.formedYear}. We are new, and we say so: there is no past-performance list on this site because we have not built one yet. What we do offer is a narrow scope, written quotes, most Quick Quotes within 24 business hours, documented work on every run and every shift, and one person accountable for your contract from kickoff to daily operations. We are registered in eVA (supplier ID SUP376905); our SAM.gov registration and Virginia SWaM certification are in progress.</p>
 
-        <p>If your requirement falls outside courier, delivery and custodial services, we tell you the same day.</p>
+        <p>If your requirement falls outside these four capabilities, we tell you the same day.</p>
       </div>
     </div>
   </section>

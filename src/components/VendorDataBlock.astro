@@ -8,7 +8,7 @@ interface Props {
   id?: string;
 }
 const { tone = "paper", id = "vendor-data" } = Astro.props;
-const COMPACT = new Set(["Legal name", "VA SCC ID", "UEI", "CAGE", "Primary NAICS", "Also NAICS", "Location"]);
+const COMPACT = new Set(["Legal name", "VA SCC ID", "eVA supplier ID", "UEI", "CAGE", "Primary NAICS", "Also NAICS", "Primary NIGP", "Location"]);
 const rows = tone === "compact" ? vendorRows().filter((r) => COMPACT.has(r.label)) : vendorRows();
 ---
 <div class={`vdb vdb--${tone}`} data-copy-scope>

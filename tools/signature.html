@@ -45,9 +45,10 @@
     <label>Title <span>optional</span><input name="title" placeholder="e.g. Owner, Procurement Manager"></label>
     <label>Email <input name="email" value="procurement@nugrowthglobal.com"></label>
     <label>Phone <span>optional</span><input name="phone" placeholder="(804) 000-0000"></label>
+    <label>eVA supplier ID <span>optional</span><input name="eva" value="SUP376905"></label>
     <label>UEI <span>optional, once issued</span><input name="uei"></label>
     <label>CAGE <span>optional, once issued</span><input name="cage"></label>
-    <label class="full">Status line <span>optional, only if certified, e.g. "Virginia SWaM-certified small business"</span><input name="status" value="Virginia small business"></label>
+    <label class="full">Status line <span>optional; change to "Virginia SWaM-certified small business" once the certificate is issued</span><input name="status" value="Virginia-based small business · SWaM certification pending"></label>
   </form>
 
   <h2>Preview</h2>
@@ -83,7 +84,7 @@
     const link = (href, text) => `<a href="${href}" style="color:${NAVY};text-decoration:none;">${esc(text)}</a>`;
     const tel = v.phone ? `tel:${v.phone.replace(/[^\d+]/g, "")}` : "";
     const contact = [v.email && link(`mailto:${v.email}`, v.email), v.phone && link(tel, v.phone)].filter(Boolean).join(`<span style="color:${GOLD};">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`);
-    const ids = [v.uei && `UEI ${esc(v.uei)}`, v.cage && `CAGE ${esc(v.cage)}`].filter(Boolean).join("&nbsp;&nbsp;·&nbsp;&nbsp;");
+    const ids = [v.eva && `eVA ${esc(v.eva)}`, "VA SCC 12109620", v.uei && `UEI ${esc(v.uei)}`, v.cage && `CAGE ${esc(v.cage)}`].filter(Boolean).join("&nbsp;&nbsp;·&nbsp;&nbsp;");
     const siteLine = [link(SITE + "/", "nugrowthglobal.com"), v.status && esc(v.status)].filter(Boolean).join(`<span style="color:${GOLD};">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`);
 
     sig.innerHTML = `
@@ -95,7 +96,7 @@
     <td valign="top" style="padding:0 0 0 16px;">
       ${line(esc(v.name || "Your name"), 17, NAVY, "font-family:Georgia,'Times New Roman',serif;font-weight:bold;line-height:1.25;")}
       ${line([v.title && esc(v.title), "Nugrowth Global LLC"].filter(Boolean).join(", "), 13, MUTED, "padding-bottom:8px;")}
-      ${line("Maintenance and facility supplies for government buyers", 13, INK)}
+      ${line("Integrated facilities support, custodial operations, defense supply and technical logistics for public-sector buyers", 13, INK)}
       ${contact ? line(contact, 13, INK) : ""}
       ${line(siteLine, 13, INK)}
       ${ids ? line(ids, 12, MUTED, "font-family:Consolas,'Courier New',monospace;padding-top:4px;") : ""}

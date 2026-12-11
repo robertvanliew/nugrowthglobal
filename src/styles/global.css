@@ -243,6 +243,12 @@
 }
 .btn-primary:hover { background: var(--navy-deep); }
 .btn:active { transform: scale(0.97); }
+.btn-secondary {
+  background: transparent;
+  color: var(--navy);
+  border-color: var(--navy);
+}
+.btn-secondary:hover { background: color-mix(in srgb, var(--navy) 8%, transparent); }
 .btn svg { transition: transform 200ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover svg { transform: translateX(2px); }

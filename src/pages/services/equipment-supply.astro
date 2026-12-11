@@ -1,0 +1,6 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+import { serviceBySlug } from "../../data/services";
+const service = serviceBySlug("equipment-supply")!;
+---
+<ServicePage service={service} />

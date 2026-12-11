@@ -114,7 +114,7 @@ function shell(opts: { preheader: string; body: string; ctx: EmailContext }): st
       ${body}
       <tr><td class="px" style="padding:28px 40px 32px;border-top:1px solid ${LINE};background:#FBFAF7;">
         <p style="margin:0 0 6px;font:600 13px/1.5 ${SANS};color:${INK};">${esc(ctx.legalName)}</p>
-        <p style="margin:0;font:400 13px/1.6 ${SANS};color:${MUTED};">Courier logistics and facility support services for public agencies. Minority-owned Virginia small business.</p>
+        <p style="margin:0;font:400 13px/1.6 ${SANS};color:${MUTED};">Integrated facilities support, custodial operations, defense supply and technical logistics for public-sector buyers. Virginia-based small business.</p>
         <p style="margin:10px 0 0;font:400 13px/1.6 ${SANS};color:${MUTED};">
           <a href="${ctx.siteUrl}/" style="color:${NAVY};text-decoration:underline;">${esc(ctx.siteUrl.replace(/^https?:\/\//, ""))}</a>${ctx.companyEmail ? ` &nbsp;·&nbsp; <a href="mailto:${esc(ctx.companyEmail)}" style="color:${NAVY};text-decoration:underline;">${esc(ctx.companyEmail)}</a>` : ""}
         </p>
@@ -196,7 +196,7 @@ export function notificationEmail(ctx: EmailContext) {
           : ""
       }
       <tr><td class="px" style="padding:24px 40px 36px;">
-        <p style="margin:0;font:400 13px/1.6 ${SANS};color:${MUTED};">The buyer received an automatic confirmation with reference ${esc(ctx.ref)} and the promise of a written quote within one business day.</p>
+        <p style="margin:0;font:400 13px/1.6 ${SANS};color:${MUTED};">The buyer received an automatic confirmation with reference ${esc(ctx.ref)} and a quote turnaround of 24 business hours for most Quick Quotes.</p>
       </td></tr>`;
 
   const text = [
@@ -229,7 +229,7 @@ export function confirmationEmail(ctx: EmailContext) {
       <tr><td class="px" style="padding:40px 40px 8px;">
         <p style="margin:0 0 10px;font:600 13px/1.4 ${SANS};color:${GOLD_INK};">Request received</p>
         <h1 class="h1" style="margin:0;font:400 34px/1.15 ${SERIF};color:${NAVY};letter-spacing:-0.01em;">Thank you${first ? `, ${esc(first)}` : ""}. Your written quote is on its way.</h1>
-        <p style="margin:18px 0 0;font:400 16px/1.65 ${SANS};color:${INK};">We received your request for ${esc(lowerFirst(ctx.categoryLabel))} and will send a written quote within one business day.</p>
+        <p style="margin:18px 0 0;font:400 16px/1.65 ${SANS};color:${INK};">We received your request for ${esc(lowerFirst(ctx.categoryLabel))} and will send a written quote, most within 24 business hours.</p>
       </td></tr>
       <tr><td class="px" style="padding:28px 40px 8px;">
         ${refStrip([
@@ -269,7 +269,7 @@ ${steps
   const text = [
     `Thank you${first ? `, ${first}` : ""}. Your written quote is on its way.`,
     "",
-    `We received your request for ${lowerFirst(ctx.categoryLabel)} and will send a written quote within one business day.`,
+    `We received your request for ${lowerFirst(ctx.categoryLabel)} and will send a written quote, most within 24 business hours.`,
     "",
     `Your reference: ${ctx.ref}`,
     `Quote by:       ${fmtET(ctx.respondBy, false)}`,
@@ -284,7 +284,7 @@ ${steps
     `Need to add something? Reply to this email and quote ${ctx.ref}.`,
     "",
     ctx.legalName,
-    "Courier logistics and facility support services for public agencies. Minority-owned Virginia small business.",
+    "Integrated facilities support, custodial operations, defense supply and technical logistics for public-sector buyers. Virginia-based small business.",
     `${ctx.siteUrl}/government-buyers`,
   ].join("\n");
 
